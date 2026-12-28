@@ -69,7 +69,12 @@ function Reader(data, saved, random=Math.random){
     case 'switch':execute(child,a.includes('Random')?1+Math.floor(random()*3):result);break
     case 'case':if(String(result)===a.replace(/[()"]/g,''))execute(child);break
     case 'ShowMenu':s.menu=child;say('Which door do you want to take?');break
-    case 'wait':s.pending=child;break
+    case 'wait':
+     // The chapter heading and first scene share the scrolling reading transcript.
+     // Other narrative waits remain under the reader's control.
+     if(s.room==='Start'&&s.log.at(-1)?.type==='chapter')execute(child)
+     else s.pending=child
+     break
     case 'msg':case 'PrintCentered':case 'TextFX_Typewriter':say(a,id,op==='msg'?'text':op==='PrintCentered'?'chapter':'typed');break
     case 'IncreaseScore':s.awards[id]=Number(a);break
     case 'ChangePOV':s.pov=a;break

@@ -33,6 +33,9 @@ function reset(state){game=Reader(chapter,state);s=game.s;shown=0;log.innerHTML=
 function render(auto=false){
  let start=s.room==='Start'&&!s.pending
  $('#cover').hidden=!start
+ $('#contents-label').textContent=start?'Contents':'Chapter One'
+ chapterMenu.querySelector('[data-chapter="contents"]').hidden=start
+ chapterMenu.querySelector('[data-chapter="1"]').setAttribute('aria-current',start?'false':'page')
  $('#pct').textContent=$('#bar').style.width=game.percent()+'%'
  page.style.setProperty('--size',s.size+'px');page.style.fontFamily=s.sans?'Arial,sans-serif':''
  let first
@@ -54,7 +57,7 @@ function render(auto=false){
   }).join(''):'<p>'+(title==='Inventory'?'Empty':'Nothing in sight')+'</p>')
  }
  $('#list').innerHTML=list
- if(!s.pending&&!s.menu&&!s.done&&!start&&game.things().length)$('#choices').insertAdjacentHTML('afterbegin','<div class="mobile-items">Here · '+game.things().map(n=>btn(game.label(n),chapter.scripts[n+'.speak']?'speak to '+n:chapter.scripts[n+'.read']?'read '+n:'look at '+n,'','inline')).join(', ')+'</div>')
+ if(!s.pending&&!s.menu&&!s.done&&!start&&game.things().length)$('#choices').insertAdjacentHTML('afterbegin','<div class="here-items">Here · '+game.things().map(n=>btn(game.label(n),chapter.scripts[n+'.speak']?'speak to '+n:chapter.scripts[n+'.read']?'read '+n:'look at '+n,'','inline')).join(', ')+'</div>')
  if(first&&shown&&!auto){let y=first.getBoundingClientRect().top-page.getBoundingClientRect().top+page.scrollTop-18
  page.scrollTop=Math.min(y,page.scrollHeight-page.clientHeight)}
  shown=s.log.length;updateMore();save()
@@ -70,8 +73,9 @@ function send(t){
  if(q==='restart')return dialog('Start a new reading?', '<p>Your current place will be lost. A manual save will remain available.</p>'+btn('Restart reading','!restart'))
  if(q==='!restart')return reset(null)
  if(q==='!chapter1'){reset(null);send('read novel');return}
- if(q==='save')return dialog(save(key+'.bookmark')?'Place saved in this browser':'Storage unavailable','<p>Type LOAD to return to your saved place.</p>')
- if(q==='load'||q==='restore'){let state=load(key+'.bookmark');return state?reset(state):dialog('No saved place','Use Save first.')}
+ if(q==='bookmark')return bookmarks()
+ if(q==='save')return bookmarks(save(key+'.bookmark')?'Place saved in this browser.':'Storage unavailable.')
+ if(q==='load'||q==='restore'){let state=load(key+'.bookmark');return state?reset(state):bookmarks('No saved place. Use Save first.')}
  if(q==='settings')return settings()
  if(/^(font (small|medium|large)|serif (on|off)|paper (white|cream|black))$/.test(q)){
   prefs.size=({'font small':15,'font medium':17,'font large':20})[q]||prefs.size
@@ -92,30 +96,30 @@ document.onclick=e=>{let b=e.target.closest('[data-cmd]');if(b){let t=b.dataset.
 const contents=$('#contents'), chapterMenu=$('#chapter-menu')
 function toggleContents(open){chapterMenu.hidden=!open;contents.setAttribute('aria-expanded',String(open))}
 contents.onclick=()=>toggleContents(chapterMenu.hidden)
-chapterMenu.onclick=e=>{if(!e.target.closest('[data-chapter="1"]'))return;toggleContents(false);if(s.room==='Start'&&!s.pending){send('read novel')}else{dialog('Return to Chapter One?', '<p>This starts the chapter again. Your manual bookmark will remain available.</p>'+btn('Go to Chapter One','!chapter1'))}}
+chapterMenu.onclick=e=>{
+ let chapterButton=e.target.closest('[data-chapter]');if(!chapterButton)return
+ toggleContents(false)
+ if(chapterButton.dataset.chapter==='contents'){
+  return dialog('Return to Contents?', '<p>This starts a new reading. Your manual bookmark will remain available.</p>'+btn('Return to Contents','!restart'))
+ }
+ if(s.room==='Start'&&!s.pending){send('read novel')}
+ else{dialog('Return to Chapter One?', '<p>This starts the chapter again. Your manual bookmark will remain available.</p>'+btn('Go to Chapter One','!chapter1'))}
+}
 document.addEventListener('click',e=>{if(!e.target.closest('.brand'))toggleContents(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!chapterMenu.hidden){toggleContents(false);contents.focus()}})
 $('#panel').onclick=()=>side.classList.toggle('open')
 $('#restart').onclick=()=>send('restart')
 $('#fonts').onclick=()=>send('settings')
+$('#bookmark').onclick=()=>send('bookmark')
 $('#close').onclick=()=>modal.close()
 document.onkeydown=e=>{if(e.key==='Escape')side.classList.remove('open');if(e.key==='Enter'&&(s.pending||overflowing())&&[page,document.body].includes(e.target))send('continue')}
+function bookmarks(message=''){
+ const saved=load(key+'.bookmark')
+ dialog('Bookmark',(message?'<p role="status">'+esc(message)+'</p>':'')+btn('Save place','save')+(saved?btn('Load saved place','load'):'<button disabled>Load saved place</button>')+(!saved?'<p>No manual bookmark saved yet.</p>':'<p>Your current reading is also saved automatically in this browser.</p>'))
+}
 function settings(){
  let group=(title,prefix,opts,active)=>'<p>'+title+'</p>'+opts.map(([t,v])=>btn(t,prefix+v,'',v===active?'selected':'')).join('')
- dialog('Reading settings',group('Paper','paper ',[['Cream','cream'],['White','white'],['Black','black']],prefs.theme)+group('Text size','font ',[['Small','small'],['Medium','medium'],['Large','large']],({15:'small',17:'medium',20:'large'})[prefs.size])+group('Typeface','serif ',[['Serif','on'],['Sans serif','off']],prefs.sans?'off':'on')+(load(key+'.bookmark')?'<p>'+btn('Load saved place','load')+'</p>':'')+'<p><button id="download">Download game and source</button></p>')
- $('#download').onclick=download
-}
-async function download(){
- const button=$('#download')
- try{
-  const res=await fetch('chapter-one.zip')
-  const bytes=new Uint8Array(await res.arrayBuffer())
-  if(!res.ok||bytes[0]!==80||bytes[1]!==75)throw Error()
-  const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([bytes],{type:'application/zip'}))
-  a.download='Bouvard-Pecuchet-Chapter-One.zip';modal.append(a);a.click();a.remove();button.insertAdjacentHTML("afterend",'<p><a href="chapter-one.zip" target="_blank">Open ZIP directly</a></p>')
-  setTimeout(()=>URL.revokeObjectURL(a.href),60000)
- }catch{button.textContent=location.protocol==='file:'?'You already have the offline files.':'Download unavailable. Use the ZIP in the chat.'}
+ dialog('Reading settings',group('Text size','font ',[['Small','small'],['Medium','medium'],['Large','large']],({15:'small',17:'medium',20:'large'})[prefs.size])+group('Typeface','serif ',[['Serif','on'],['Sans serif','off']],prefs.sans?'off':'on'))
 }
 const initialPosition=s.position
 applyPrefs();render();if(shown>1)page.scrollTop=initialPosition??page.scrollHeight
