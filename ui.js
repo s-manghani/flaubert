@@ -4,7 +4,7 @@ const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="c
 document.querySelectorAll('[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.icon))
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const btn=(t,c,i='',cl='')=>'<button class="'+cl+'" data-cmd="'+esc(c)+'">'+(i?icon(i):'')+esc(t)+'</button>'
-$('#tools').innerHTML=['Look','Read','Speak','Take','Hint','Help'].map((t,i)=>btn(t,['look','+read ','+speak to ','+take ','hint','help'][i],t)).join('')
+$('#tools').innerHTML=['Look','Take','Read','Speak','Hint','Help'].map((t,i)=>btn(t,['look','+take ','+read ','+speak to ','hint','help'][i],t)).join('')
 const key='bp.chapter1.v1'
 function load(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 let game=Reader(chapter,load(key)),s=game.s,history=[],cursor=0,shown=0
@@ -119,7 +119,7 @@ function bookmarks(message=''){
 }
 function settings(){
  let group=(title,prefix,opts,active)=>'<p>'+title+'</p>'+opts.map(([t,v])=>btn(t,prefix+v,'',v===active?'selected':'')).join('')
- dialog('Reading settings',group('Text size','font ',[['Small','small'],['Medium','medium'],['Large','large']],({15:'small',17:'medium',20:'large'})[prefs.size])+group('Typeface','serif ',[['Serif','on'],['Sans serif','off']],prefs.sans?'off':'on'))
+ dialog('Reading settings',group('Paper','paper ',[['Cream','cream'],['White','white'],['Black','black']],prefs.theme)+group('Text size','font ',[['Small','small'],['Medium','medium'],['Large','large']],({15:'small',17:'medium',20:'large'})[prefs.size])+group('Typeface','serif ',[['Serif','on'],['Sans serif','off']],prefs.sans?'off':'on'))
 }
 const initialPosition=s.position
 applyPrefs();render();if(shown>1)page.scrollTop=initialPosition??page.scrollHeight
