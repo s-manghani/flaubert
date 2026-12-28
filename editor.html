@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chapter One · Text editor</title>
+<style>body{margin:4vh auto;background:#faf8f1;color:#28231f;max-width:960px;padding:0 4%;font:18px/1.5 Georgia}h1{font-weight:400}input,textarea,select,button{font:16px/1.5 system-ui;padding:10px;border:1px solid #b2a495;border-radius:4px;max-width:100%;box-sizing:border-box}input,select,textarea{width:100%;margin-bottom:16px}textarea{font:18px/1.5 Georgia}button{background:#842b30;color:white;cursor:pointer}output{margin-left:12px}</style>
+<h1>Bouvard &amp; Pécuchet · Chapter One</h1>
+<p>Search for a phrase or scene. Each perspective and pronoun variant has its own entry. Preserve any HTML tags and instructions in braces. Changes accumulate until you close this page.</p>
+<label>Find a passage<input id="search" type="search"></label>
+<label>Matching passages<select id="matches" size="6"></select></label>
+<label id="name"></label><textarea id="prose" rows="10" aria-labelledby="name"></textarea>
+<button id="export">Download edits.js</button> <button id="reset">Restore selected passage</button><output id="count"></output>
+<p>Replace the file called <code>edits.js</code> beside this editor with your download. Reopen <code>index.html</code> and restart the reading to see the revisions. Keep the downloaded file when updating the game.</p>
+<script src="chapter1.js"></script><script src="edits.js"></script><script src="passages.js"></script>
+<script>
+const get=id=>document.getElementById(id),list=get('matches'),area=get('prose')
+let entry
+function count(){get('count').textContent=Object.keys(edits).length+' edited'}
+function select(){entry=catalogue.find(x=>x.key===list.value);area.disabled=get('reset').disabled=!entry;area.value=entry?.text||'';get('name').textContent=entry?entry.group+' / '+entry.key:'No matches';count()}
+function search(){let q=get('search').value.toLowerCase();list.replaceChildren();for(const x of catalogue)if((x.group+' '+x.key+' '+x.text).toLowerCase().includes(q))list.add(new Option(x.group+' · '+x.text.replace(/<[^>]*>/g,'').slice(0,95),x.key));list.selectedIndex=0;select()}
+area.oninput=()=>{entry.text=area.value;if(entry.text===entry.original)delete edits[entry.key];else edits[entry.key]=entry.text;count()}
+get('reset').onclick=()=>{area.value=entry.original;area.oninput()}
+get('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['const edits = '+JSON.stringify(edits,null,2)+';'],{type:'text/javascript'}));a.download='edits.js';a.click()}
+get('search').oninput=search;list.onchange=select;search()
+</script></html>
