@@ -73,3 +73,5 @@ dialog button:disabled{opacity:.45;cursor:default;text-decoration:none}dialog bu
 .brand{position:relative;z-index:5}.brand #contents{display:flex;align-items:center;gap:8px;font:inherit;min-height:38px}.chevron{font-size:16px;color:var(--muted)}#chapter-menu{position:absolute;top:100%;left:0;min-width:170px;background:var(--paper);border:1px solid var(--line);box-shadow:0 5px 14px #0002;padding:6px;border-radius:4px}#chapter-menu[hidden]{display:none}#chapter-menu button{display:block;width:100%;text-align:left;padding:12px;font:16px var(--body)}#chapter-menu button:hover{background:var(--surface)}
 
 #chapter-menu button[hidden]{display:none}
+
+.earlier-reading{font:13px/1.5 var(--mono);color:var(--muted);margin:0 0 16px}.earlier-reading summary{cursor:pointer;color:var(--muted)}.earlier-reading[open] .entry{font:normal var(--size,17px)/1.54 var(--body);color:var(--ink);margin-top:1em}.earlier-reading[open]{border-bottom:1px solid var(--line);padding-bottom:14px}

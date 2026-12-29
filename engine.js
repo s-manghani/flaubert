@@ -5,6 +5,7 @@ function Reader(data, saved, random=Math.random){
  const O=s.objects, names=Object.keys(O), flag=(n,k)=>s.flags[n+'.'+k], set=(n,k,v)=>s.flags[n+'.'+k]=v
  const here=n=>O[n].parent===s.room&&O[n].visible!==false&&n!==s.pov&&!O[n].room
  const inventory=()=>names.filter(n=>O[n].parent===s.pov&&O[n].visible!==false)
+ const visibleThings=()=>things(s.room==='Rue St Martin')
  const exits=()=>names.filter(n=>here(n)&&O[n].to)
  const things=(hidden=false)=>names.filter(n=>here(n)&&!O[n].to&&(hidden||!O[n].scenery))
  const friend=()=>s.pov==='Bouvard'?'Pecuchet':'Bouvard'
@@ -26,7 +27,16 @@ function Reader(data, saved, random=Math.random){
   return t.replace(/<a href=/gi,'<a target="_blank" rel="noopener noreferrer" href=').replace(/http:\/\/www.gutenberg/g,'https://www.gutenberg').replace(/^(?:\s*<br\s*\/?>)+|(?:<br\s*\/?>\s*)+$/gi,'').replace(/(<br\s*\/?>\s*){3,}/gi,'<br><br>')
  }
  function say(t,id=t,type='text'){if(typeof t!=='string')return;let html=format(t,id);if(html.trim())s.log.push({html,type})}
- function run(k){if(scripts[k])execute(scripts[k])}
+ function run(k){
+  if(k==='Gender'){
+   // The chosen door establishes the pronouns of both clerks.
+   const suffix=flag('washroom','female')?'f':flag('washroom','unmarked')?'nb':'m'
+   for(const [n,prefix] of [['Bouvard','B'],['Pecuchet','P']])
+    for(const g of ['m','f','nb'])set(n,prefix+g,g===suffix)
+   return
+  }
+  if(scripts[k])execute(scripts[k])
+ }
  function check(e){
   e=e.trim().slice(1,-1)
   let neg=e.startsWith('not ');if(neg)e=e.slice(4)
@@ -47,12 +57,18 @@ function Reader(data, saved, random=Math.random){
   if(n==='washrooms')say('<img class="doors" src="doors.png" alt="Ladies, unmarked door, gentlemen">')
   say(d.description,n);run(n+'.description')
  }
+ let outputStart=s.log.length
  function move(n,to){
   if(!O[n]||!O[to])throw Error(n+' to '+to)
   if(n!==s.pov){O[n].parent=to;return}
   if(to===s.room)return
   if(flag('Bouvard','dizzy'))return say('You need a moment to steady yourself.')
-  run(s.room+'.onexit');s.room=to;O[n].parent=to
+  const from=s.room
+  run(from+'.onexit');
+  // Keep the transcript, but start a fresh page at each arrival. Include the chapter heading on first entry.
+  const heading=from==='Start'?s.log.findIndex(e=>e.type==='chapter'):-1
+  s.sceneStart=heading>=0?heading:Math.min(outputStart,s.log.length)
+  s.room=to;O[n].parent=to
   let first=!s.visited[to];s.visited[to]=1
   if(to==='Journey')set('Tardivel letter','read',false)
   if(first)run(to+'.beforefirstenter')
@@ -103,7 +119,7 @@ function Reader(data, saved, random=Math.random){
    if(!k)return
    let d=Math.min(ms,s.timers[k]);ms-=d
    for(let n in s.timers)s.timers[n]-=d
-   if(s.timers[k]<=0){delete s.timers[k];if(k[0]==='#')execute(k.slice(1));else run(k)
+   if(s.timers[k]<=0){outputStart=s.log.length;delete s.timers[k];if(k[0]==='#')execute(k.slice(1));else run(k)
     if(k==='Ch1_cook'&&s.room==='House'&&!flag('Pecuchet','garden'))s.timers[k]=7000
    }
   }
@@ -147,7 +163,7 @@ function Reader(data, saved, random=Math.random){
   if(q==='progress')q='score'
   if(q==='hint'&&hint())return say(hint())
   if(q==='help'){say('Type <b>LOOK</b> to describe the scene, <b>X</b> followed by an object to examine it, or <b>SPEAK TO</b> followed by a name. Try <b>READ</b>, <b>TAKE</b>, <b>WEAR</b>, <b>REMOVE</b>, <b>DROP</b>, <b>USE</b>, <b>ASK … ABOUT …</b> and <b>GO TO</b> a place. Your companion often has more to say.<br><br><b>I</b> lists your inventory. <b>WAIT</b> lets time pass. <b>HINT</b> offers guidance. Use ↑ and ↓ to recall commands. Burgundy words are playable.'+(s.room==='Start'?'<br><br>Begin with {command:read novel:READ NOVEL}.':''));say('Type SAVE to bookmark your place and LOAD to return to it. Your current reading is also saved automatically in this browser. For reference, see the <a href="https://textadventures.co.uk/games/view/9u86bvrv6egvwctnw0hwcg/bouvard-and-pecuchet">Quest edition</a> or the <a href="https://1drv.ms/b/s!Ah2h8pqu5zHKgnsno0M06mmoWin2?e=efaziD">original solution</a>.');return}
-  if(q==='clear'){s.log=[];return describe()}
+  if(q==='clear'){s.log=[];s.sceneStart=0;return describe()}
   if(q==='call friend'&&flag('Pecuchet','letter'))return say('Pécuchet is at the Admiralty.')
   if(Object.hasOwn(commands,q)){run(commands[q]);if(q==='call friend'&&s.pov!=='player')say(label(friend())+' is here.');return}
   if(/^(i|inv|inventory)$/.test(q))return say('You are carrying '+(inventory().map(label).join(', ')||'nothing')+'.')
@@ -198,6 +214,7 @@ function Reader(data, saved, random=Math.random){
  }
  function command(raw){
   let q=norm(raw),before=s.log.length
+  outputStart=before
   if(s.pending){let b=s.pending;s.pending=null;execute(b);return}
   if(s.menu){
    let door=/^(1|left|ladies|lady|female)$/.test(q)?'Ladies':/^(2|middle|unmarked|non binary)$/.test(q)?'Unmarked':/^(3|right|gentlemen|gentleman|male)$/.test(q)?'Gentleman':null
@@ -210,5 +227,5 @@ function Reader(data, saved, random=Math.random){
   if(!s.done&&!s.pending&&!s.menu)patrol()
  }
  if(!saved){for(let n of names)run(n+'.init');describe();run('Start.firstenter')}
- return {s,command,tick,things,inventory,exits,label,score,percent,flag,friend}
+ return {s,command,tick,things,visibleThings,inventory,exits,label,score,percent,flag,friend}
 }

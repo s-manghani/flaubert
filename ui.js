@@ -7,7 +7,7 @@ const btn=(t,c,i='',cl='')=>'<button class="'+cl+'" data-cmd="'+esc(c)+'">'+(i?i
 $('#tools').innerHTML=['Look','Take','Read','Speak','Hint','Help'].map((t,i)=>btn(t,['look','+take ','+read ','+speak to ','hint','help'][i],t)).join('')
 const key='bp.chapter1.v1'
 function load(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
-let game=Reader(chapter,load(key)),s=game.s,history=[],cursor=0,shown=0
+let game=Reader(chapter,load(key)),s=game.s,history=[],cursor=0,shown=0,shownScene=-1
 function save(k=key){s.position=page.scrollTop;try{localStorage.setItem(k,JSON.stringify(s));return true}catch{return false}}
 function dialog(title,html){$('#options').innerHTML='<h3>'+esc(title)+'</h3>'+html;modal.showModal()}
 const more=$('#more')
@@ -29,7 +29,7 @@ page.addEventListener('scroll',updateMore)
 new ResizeObserver(updateMore).observe(page)
 new ResizeObserver(updateMore).observe(log)
 page.addEventListener('load',updateMore,true)
-function reset(state){game=Reader(chapter,state);s=game.s;shown=0;log.innerHTML='';applyPrefs();render();page.scrollTop=state?(state.position??page.scrollHeight):0;updateMore()}
+function reset(state){game=Reader(chapter,state);s=game.s;shown=0;shownScene=-1;log.innerHTML='';applyPrefs();render();page.scrollTop=state?(state.position??page.scrollHeight):0;updateMore()}
 function render(auto=false){
  let start=s.room==='Start'&&!s.pending
  $('#cover').hidden=!start
@@ -38,27 +38,44 @@ function render(auto=false){
  chapterMenu.querySelector('[data-chapter="1"]').setAttribute('aria-current',start?'false':'page')
  $('#pct').textContent=$('#bar').style.width=game.percent()+'%'
  page.style.setProperty('--size',s.size+'px');page.style.fontFamily=s.sans?'Arial,sans-serif':''
+ const scene=Math.min(s.log.length,Math.max(0,s.sceneStart||0))
+ const newScene=scene!==shownScene
  let first
- for(let e of s.log.slice(shown)){
+ function entry(e,archived=false){
   let el=document.createElement('div');el.className='entry '+e.type
   if(e.type==='echo')el.textContent='> '+e.html
   else el.innerHTML=e.html
-  log.append(el);first??=el
+  if(archived){el.querySelectorAll('button[data-cmd]').forEach(b=>{const span=document.createElement('span');span.innerHTML=b.innerHTML;b.replaceWith(span)});return el}
   if(e.type==='typed'&&shown&&el.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){el.style.width='fit-content';el.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:1900,easing:'steps(24)'})}
+  return el
  }
+ if(newScene){
+  log.innerHTML='';shown=scene;shownScene=scene
+  if(scene){
+   const past=document.createElement('details');past.className='earlier-reading'
+   const summary=document.createElement('summary');summary.textContent='Earlier reading';past.append(summary)
+   past.addEventListener('toggle',()=>{
+    if(past.open&&past.childElementCount===1)for(const e of s.log.slice(0,scene))past.append(entry(e,true))
+    updateMore()
+   });log.append(past)
+  }
+ }
+ for(const e of s.log.slice(shown)){const el=entry(e);log.append(el);first??=el}
+
  $('#choices').innerHTML=s.pending?btn('Continue','continue','','primary'):s.menu?['Ladies','Unmarked','Gentlemen'].map(n=>btn(n,n)).join(''):s.done?btn('Read again','restart'):start?btn('Read novel','read novel','book','primary')+btn('Text adventure*','read footnote'):game.exits().map(n=>btn('Go to '+game.label(n),'go to '+game.label(n))).join('')
  input.placeholder=s.pending?'Press Enter to continue':s.menu?'Choose a door…':start?'Try “read novel”…':'Type a command…'
  let list=''
- for(let [title,items] of [['Here',game.things()],['Places',game.exits()],['Inventory',game.inventory()]]){
+ for(let [title,items] of [['You can see:',game.visibleThings()],['Places',game.exits()],['Inventory',game.inventory()]]){
   if(!items.length&&title==='Places')continue
   list+='<h2>'+title+'</h2>'+(items.length?items.map(n=>{
-   let d=s.objects[n],name=game.label(n),person=!!chapter.scripts[n+'.speak'],verb=d.to?'go to ':person?'speak to ':chapter.scripts[n+'.read']||d.read?'read ':'look at '
+   let d=s.objects[n],name=game.label(n),person=!!chapter.scripts[n+'.speak'],verb=d.to?'go to ':person?'speak to ':chapter.scripts[n+'.look']?'look at ':chapter.scripts[n+'.read']||d.read?'read ':'look at '
    return btn(name[0].toUpperCase()+name.slice(1)+(d.worn?' (worn)':''),verb+(d.to?name:n),d.to?'exit':person?'person':n==='novel'||n==='dictionary'?'book':n==='note'||/letter|reply/.test(n)?'note':'item')
   }).join(''):'<p>'+(title==='Inventory'?'Empty':'Nothing in sight')+'</p>')
  }
  $('#list').innerHTML=list
- if(!s.pending&&!s.menu&&!s.done&&!start&&game.things().length)$('#choices').insertAdjacentHTML('afterbegin','<div class="here-items">Here · '+game.things().map(n=>btn(game.label(n),chapter.scripts[n+'.speak']?'speak to '+n:chapter.scripts[n+'.read']?'read '+n:'look at '+n,'','inline')).join(', ')+'</div>')
- if(first&&shown&&!auto){let y=first.getBoundingClientRect().top-page.getBoundingClientRect().top+page.scrollTop-18
+ if(!s.pending&&!s.menu&&!s.done&&!start&&game.visibleThings().length)$('#choices').insertAdjacentHTML('afterbegin','<div class="here-items">You can see: '+game.visibleThings().map(n=>btn(game.label(n),chapter.scripts[n+'.speak']?'speak to '+n:chapter.scripts[n+'.look']?'look at '+n:chapter.scripts[n+'.read']||s.objects[n].read?'read '+n:'look at '+n,'','inline')).join(', ')+'</div>')
+ if(newScene){page.scrollTop=0}
+ else if(first&&shown&&!auto){let y=first.getBoundingClientRect().top-page.getBoundingClientRect().top+page.scrollTop-18
  page.scrollTop=Math.min(y,page.scrollHeight-page.clientHeight)}
  shown=s.log.length;updateMore();save()
 }
@@ -86,7 +103,7 @@ function send(t){
  if(s.pending)t='continue'
  history.push(t);cursor=history.length
  s.log.push({html:t,type:'echo'})
- if(q==='clear'&&!s.menu){shown=0;log.innerHTML=''}
+ if(q==='clear'&&!s.menu){shown=0;shownScene=-1;log.innerHTML=''}
  game.command(t);render()
  if(innerWidth>820)input.focus()
 }
@@ -124,5 +141,5 @@ function settings(){
 const initialPosition=s.position
 applyPrefs();render();if(shown>1)page.scrollTop=initialPosition??page.scrollHeight
 updateMore()
-setInterval(()=>{if(document.hidden||modal.open||overflowing()||side.classList.contains("open"))return;let n=s.log.length,p=s.pending;game.tick(250);if(n!==s.log.length||p!==s.pending)render(true)},250)
+setInterval(()=>{if(document.hidden||modal.open||overflowing()||side.classList.contains("open"))return;let n=s.log.length,p=s.pending;game.tick(250);if(n!==s.log.length||p!==s.pending||shownScene!==(s.sceneStart||0))render(true)},250)
 window.addEventListener('pagehide',()=>save())
