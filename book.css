@@ -75,3 +75,17 @@ dialog button:disabled{opacity:.45;cursor:default;text-decoration:none}dialog bu
 #chapter-menu button[hidden]{display:none}
 
 .earlier-reading{font:13px/1.5 var(--mono);color:var(--muted);margin:0 0 16px}.earlier-reading summary{cursor:pointer;color:var(--muted)}.earlier-reading[open] .entry{font:normal var(--size,17px)/1.54 var(--body);color:var(--ink);margin-top:1em}.earlier-reading[open]{border-bottom:1px solid var(--line);padding-bottom:14px}
+
+/* Title page and editorial reading panels */
+#cover .cover-kind{margin:12px 0 3px}
+.epigraph blockquote{font-style:italic;margin-bottom:22px}
+.epigraph .attribution{display:block;font-style:normal;margin:6px 0 0 2em;font-size:.93em}
+.epigraph .front-intro{margin-top:1.4em}.epigraph .front-author{border-top:1px solid var(--line);padding-top:12px;font-size:.94em}
+dialog.editorial{width:min(720px,94vw);max-width:none;max-height:90dvh;overflow:auto;padding:clamp(18px,4vw,32px);font:var(--reading-size,17px)/1.54 var(--reading-family,var(--body))}
+dialog.editorial h3{font-size:1.4em;font-weight:normal;margin:0 0 1em}
+.editorial-copy p,dialog.editorial .editorial-copy p{font:inherit;margin:0 0 1em}
+.editorial-copy h4{font-size:1em;margin:1.3em 0 .6em;border-top:1px solid var(--line);padding-top:.8em}
+.editorial-copy .inline,dialog.editorial .editorial-copy .inline{font:inherit;color:var(--red);display:inline;border:0;padding:0;margin:0;border-radius:0;min-height:0;background:none;text-decoration:underline;text-underline-offset:3px}
+.help-commands{border-collapse:collapse;width:100%;font-size:.93em;margin-bottom:1em}.help-commands th,.help-commands td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:7px 8px 7px 0}.help-commands th{width:38%;font-weight:600;color:var(--red)}
+.help-nav{margin:0 0 1em}.help-nav>div{margin:.8em 0}.help-nav dt{display:flex;align-items:center;gap:10px;font-weight:bold}.help-nav dt>span{color:var(--red);width:23px;display:inline-flex;justify-content:center}.help-aa{font:20px Georgia,serif}.help-nav dd{margin:3px 0 0 33px}
+@media(max-width:480px){.help-commands{font-size:.88em}.epigraph .attribution{margin-left:1.4em}}

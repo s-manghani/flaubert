@@ -9,7 +9,7 @@ const key='bp.chapter1.v1'
 function load(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 let game=Reader(chapter,load(key)),s=game.s,history=[],cursor=0,shown=0,shownScene=-1
 function save(k=key){s.position=page.scrollTop;try{localStorage.setItem(k,JSON.stringify(s));return true}catch{return false}}
-function dialog(title,html){$('#options').innerHTML='<h3>'+esc(title)+'</h3>'+html;modal.showModal()}
+function dialog(title,html,editorial=false){modal.classList.toggle('editorial',editorial);$('#options').innerHTML='<h3>'+esc(title)+'</h3>'+html;modal.querySelectorAll('[data-help-icon]').forEach(x=>{x.innerHTML=x.dataset.helpIcon==='type'?'<span class="help-aa">Aa</span>':icon(x.dataset.helpIcon)});modal.showModal();modal.scrollTop=0}
 const more=$('#more')
 const prefs=load(key+'.prefs')||{theme:'cream',size:s.size===22?20:s.size===17&&load(key)?15:17,sans:!!s.sans}
 function applyPrefs(){
@@ -37,6 +37,7 @@ function render(auto=false){
  chapterMenu.querySelector('[data-chapter="contents"]').hidden=start
  chapterMenu.querySelector('[data-chapter="1"]').setAttribute('aria-current',start?'false':'page')
  $('#pct').textContent=$('#bar').style.width=game.percent()+'%'
+ document.documentElement.style.setProperty('--reading-size',s.size+'px');document.documentElement.style.setProperty('--reading-family',s.sans?'Arial,sans-serif':'var(--body)');
  page.style.setProperty('--size',s.size+'px');page.style.fontFamily=s.sans?'Arial,sans-serif':''
  const scene=Math.min(s.log.length,Math.max(0,s.sceneStart||0))
  const newScene=scene!==shownScene
@@ -62,7 +63,7 @@ function render(auto=false){
  }
  for(const e of s.log.slice(shown)){const el=entry(e);log.append(el);first??=el}
 
- $('#choices').innerHTML=s.pending?btn('Continue','continue','','primary'):s.menu?['Ladies','Unmarked','Gentlemen'].map(n=>btn(n,n)).join(''):s.done?btn('Read again','restart'):start?btn('Read novel','read novel','book','primary')+btn('Text adventure*','read footnote'):game.exits().map(n=>btn('Go to '+game.label(n),'go to '+game.label(n))).join('')
+ $('#choices').innerHTML=s.pending?btn('Continue','continue','','primary'):s.menu?['Ladies','Unmarked','Gentlemen'].map(n=>btn(n,n)).join(''):s.done?btn('Read again','restart'):start?'':game.exits().map(n=>btn('Go to '+game.label(n),'go to '+game.label(n))).join('')
  input.placeholder=s.pending?'Press Enter to continue':s.menu?'Choose a door…':start?'Try “read novel”…':'Type a command…'
  let list=''
  for(let [title,items] of [['You can see:',game.visibleThings()],['Places',game.exits()],['Inventory',game.inventory()]]){
@@ -94,6 +95,7 @@ function send(t){
  if(q==='save')return bookmarks(save(key+'.bookmark')?'Place saved in this browser.':'Storage unavailable.')
  if(q==='load'||q==='restore'){let state=load(key+'.bookmark');return state?reset(state):bookmarks('No saved place. Use Save first.')}
  if(q==='settings')return settings()
+ if(q==='help'||q==='author note')return dialog(q==='help'?'Help':'Author’s note',game.paratext(q),true)
  if(/^(font (small|medium|large)|serif (on|off)|paper (white|cream|black))$/.test(q)){
   prefs.size=({'font small':15,'font medium':17,'font large':20})[q]||prefs.size
   if(q.startsWith('serif'))prefs.sans=q.endsWith('off')
