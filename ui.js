@@ -9,7 +9,27 @@ const key='bp.chapter1.v1'
 function load(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 let game=Reader(chapter,load(key)),s=game.s,history=[],cursor=0,shown=0,shownScene=-1
 function save(k=key){s.position=page.scrollTop;try{localStorage.setItem(k,JSON.stringify(s));return true}catch{return false}}
-function dialog(title,html,editorial=false){modal.classList.toggle('editorial',editorial);$('#options').innerHTML='<h3>'+esc(title)+'</h3>'+html;modal.querySelectorAll('[data-help-icon]').forEach(x=>{x.innerHTML=x.dataset.helpIcon==='type'?'<span class="help-aa">Aa</span>':icon(x.dataset.helpIcon)});modal.showModal();modal.scrollTop=0}
+function dialog(title,html,editorial=false){
+ modal.classList.toggle('editorial',editorial)
+ $('#options').innerHTML='<h3 tabindex="-1" autofocus>'+esc(title)+'</h3>'+html
+ modal.querySelectorAll('[data-help-icon]').forEach(x=>{x.innerHTML=x.dataset.helpIcon==='type'?'<span class="help-aa">Aa</span>':icon(x.dataset.helpIcon)})
+ if(!modal.open)modal.showModal()
+ const heading=$('#options h3')
+ heading.focus({preventScroll:true})
+ modal.scrollTop=0
+ // Safari can scroll the dialog as it resolves initial focus; restore the top once.
+ requestAnimationFrame(()=>{if(modal.open&&$('#options h3')===heading&&document.activeElement===heading)modal.scrollTop=0})
+}
+function printSheet(){
+ if(!modal.open)return
+ const sheet=$('#print-sheet')
+ sheet.innerHTML='<div class="print-book-title">Bouvard &amp; Pécuchet · Text Adventure</div>'+$('#options').innerHTML
+ sheet.querySelectorAll('.sheet-actions').forEach(el=>el.remove())
+ sheet.querySelectorAll('button').forEach(b=>{const span=document.createElement('span');span.textContent=b.textContent;b.replaceWith(span)})
+ document.body.classList.add('printing-sheet')
+ window.print()
+}
+window.addEventListener('afterprint',()=>document.body.classList.remove('printing-sheet'))
 const more=$('#more')
 const prefs=load(key+'.prefs')||{theme:'cream',size:s.size===22?20:s.size===17&&load(key)?15:17,sans:!!s.sans}
 function applyPrefs(){
@@ -82,6 +102,7 @@ function render(auto=false){
 }
 function send(t){
  t=t.trim()
+ if(t==='!print')return printSheet()
  if((!t||/^continue( reading)?$/i.test(t))&&overflowing()){input.value='';advance();return}
  if(!t&&!s.pending)return
  let keep=modal.open;if(keep)modal.close();side.classList.remove('open')
@@ -95,7 +116,7 @@ function send(t){
  if(q==='save')return bookmarks(save(key+'.bookmark')?'Place saved in this browser.':'Storage unavailable.')
  if(q==='load'||q==='restore'){let state=load(key+'.bookmark');return state?reset(state):bookmarks('No saved place. Use Save first.')}
  if(q==='settings')return settings()
- if(q==='help'||q==='author note')return dialog(q==='help'?'Help':'Author’s note',game.paratext(q),true)
+ if(['help','author note','solution'].includes(q))return dialog(q==='help'?'Help':q==='solution'?'Chapter One · Solution':'Author’s note',game.paratext(q),true)
  if(/^(font (small|medium|large)|serif (on|off)|paper (white|cream|black))$/.test(q)){
   prefs.size=({'font small':15,'font medium':17,'font large':20})[q]||prefs.size
   if(q.startsWith('serif'))prefs.sans=q.endsWith('off')

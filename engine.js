@@ -4,6 +4,7 @@ function Reader(data, saved, random=Math.random){
  const s=saved||{pov:'player',room:'Start',objects:JSON.parse(JSON.stringify(defs)),flags:{},seen:{},awards:{},visited:{},timers:{},log:[],turn:0,size:17}
  const O=s.objects
  O.Start.description=defs.Start.description
+ if(O.footnote)for(const k of ['look','read'])O.footnote[k]=defs.footnote[k]
  const names=Object.keys(O), flag=(n,k)=>s.flags[n+'.'+k], set=(n,k,v)=>s.flags[n+'.'+k]=v
  const here=n=>O[n].parent===s.room&&O[n].visible!==false&&n!==s.pov&&!O[n].room
  const inventory=()=>names.filter(n=>O[n].parent===s.pov&&O[n].visible!==false)
@@ -28,8 +29,20 @@ function Reader(data, saved, random=Math.random){
   })
   return t.replace(/<a href=(?![\"']mailto:)/gi,'<a target="_blank" rel="noopener noreferrer" href=').replace(/http:\/\/www.gutenberg/g,'https://www.gutenberg').replace(/^(?:\s*<br\s*\/?>)+|(?:<br\s*\/?>\s*)+$/gi,'').replace(/(<br\s*\/?>\s*){3,}/gi,'<br><br>')
  }
- if(saved)for(const e of s.log)if(e.type==='epigraph'&&!e.html.includes('front-intro'))e.html=format(layoutEpigraph(e.html),'Start')
- function paratext(q){return format(q==='help'?helpPage:blocks[scripts.Acknowledgements][0][1][0],q)}
+ if(saved){
+  delete s.timers.Start_help
+  // Upgrade an existing cover without changing its selected quotation or reading progress.
+  for(const e of s.log)if(e.type==='epigraph'){
+   const i=e.html.indexOf('<p class="front-intro">')
+   e.html=i>=0?e.html.slice(0,i)+format(frontIntroduction,'Start'):format(layoutEpigraph(e.html),'Start')
+  }
+  const removed=e=>e.type==='text'&&e.html.includes('If you are unsure of what to do you can type')&&e.html.includes('Or, you can just type')&&e.html.includes('READ NOVEL')
+  let oldScene=s.sceneStart||0
+  let oldLog=s.log
+  s.sceneStart=oldScene-oldLog.slice(0,oldScene).filter(removed).length
+  s.log=oldLog.filter(e=>!removed(e))
+ }
+ function paratext(q){return format(q==='help'?helpPage:q==='solution'?solutionPage:blocks[scripts.Acknowledgements][0][1][0],q)}
  function say(t,id=t,type='text'){if(typeof t!=='string')return;let html=format(t,id);if(html.trim())s.log.push({html,type})}
  function run(k){
   if(k==='Gender'){
