@@ -15,7 +15,7 @@
 <p class="hint" id="hint">If you can no longer bear to keep copying, simply <strong>END</strong> it all.</p><div class="status meta" id="status" role="status">Ready.</div>
 </section>
 <section class="end" id="endpanel" hidden aria-label="Conclusion"><div id="closing"></div><div id="letter" style="border-left:1px solid var(--line);padding-left:20px;margin:15px 0"></div><div id="finalScene"></div><div class="controls"><button id="save" class="primary">Save manuscript (.docx)</button><button id="print">Print / PDF</button><button id="discard">Discard manuscript</button><button id="restart">Begin again</button></div></section>
-<details id="referenceDetails" hidden><summary>Source register &amp; prototype notes</summary><p>The preamble and conclusion are adaptations of Flaubert’s unfinished notes, with a newly written letter from Vaucorbeil. The web passages are excerpts, not generated prose. Your search words enter the chain; the retrieved passages you copy appear in the manuscript. The chain records actual search terms and selection methods. Live texts are generally licensed CC BY-SA 4.0; consult each source for exceptions and credits. Offline quotations are labelled. Sentiment is a simple word-based estimate, not an interpretation of irony. Live sources are uncurated and may contain sensitive or inaccurate material; this prototype is not a moderated public release. No session storage is used.</p><p><strong>Technical note (v0.6).</strong> The browser extracts content words by removing common function words and counting occurrences. It compares candidate text using word overlap and a hand-built thematic lexicon; affect is estimated from positive and negative word lists. An ordinary cycle makes up to two MediaWiki searches (Wikipedia and Wikibooks, up to seven pages each), retrieving plain-text introductory extracts. Unused passages are ranked and one of the leading candidates is sampled. Migration now has three routes: the existing sense dictionary, domain recognition on ordinary results, and periodic live Wikipedia disambiguation lookups. The last two passages must share a word (allowing simple inflections), and either different disciplinary vocabulary or distinct entries on a verified disambiguation page must support the shift. Disambiguation pages are navigation resources rather than texts to copy. If a disambiguation lookup is attempted, ordinary searches run in parallel as a fallback. A chance search is scheduled after five successive non-chance passages; a possible opposition is sought whenever an applicable expression is found and no recent opposition has been copied. Opposition searches for an opposing expression around a shared topic; both passages must contain the topic and contrasting lexical markers; candidates with overlapping context are favoured. These are possible contrasts, not verified logical contradictions. If the evidence is absent, the sign reverts to an ordinary association or chance. The chain records the search word, not every word in the copied extract; click its signs for the actual search and evidence. Player searches are marked + and their retrieved passages are copied as “You write:”. The next passage is prepared while the current one is displayed. No generative model or MiniLM is required.</p><p id="relationStats" class="meta">No passages copied yet.</p><ol id="sources"></ol></details>
+<details id="referenceDetails" hidden><summary>Source register &amp; prototype notes</summary><p>The preamble and conclusion are adaptations of Flaubert’s unfinished notes, with a newly written letter from Vaucorbeil. The web passages are excerpts, not generated prose. Your search words enter the chain; the retrieved passages you copy appear in the manuscript. The chain records actual search terms and selection methods. Live texts are generally licensed CC BY-SA 4.0; consult each source for exceptions and credits. Offline quotations are labelled. Sentiment is a simple word-based estimate, not an interpretation of irony. Live sources are uncurated and may contain sensitive or inaccurate material; this prototype is not a moderated public release. No session storage is used.</p><p><strong>Technical note (v0.7).</strong> The browser extracts content words by removing common function words and counting occurrences. It compares candidate text using word overlap and a hand-built thematic lexicon; affect is estimated from positive and negative word lists. An ordinary cycle makes up to two MediaWiki searches (Wikipedia and Wikibooks, up to seven pages each), retrieving plain-text introductory extracts. Unused passages with a lexical or thematic link to the search term are preferred; exact article titles take priority for opening and player searches. One of the leading candidates is sampled otherwise. Migration now has three routes: the existing sense dictionary, domain recognition on ordinary results, and periodic live Wikipedia disambiguation lookups. The last two passages must share a word (allowing simple inflections), and either different disciplinary vocabulary or distinct entries on a verified disambiguation page must support the shift. Disambiguation pages are navigation resources rather than texts to copy. If a disambiguation lookup is attempted, ordinary searches run in parallel as a fallback. A deliberate chance search occurs only after eleven successive connected automatic copies (about 8% of uninterrupted automatic transitions); a player entry resets this count. There is no additional random chance lottery. Unrelated fallback results can still be marked as chance. Neutral affect does not launch an affect search. Hyphenated content words also contribute their constituent words to lexical matching. Obvious page-navigation and learning-objective boilerplate is screened out; a possible opposition is sought whenever an applicable expression is found and no recent opposition has been copied. Opposition searches for an opposing expression around a shared topic; both passages must contain the topic and contrasting lexical markers; candidates with overlapping context are favoured. These are possible contrasts, not verified logical contradictions. If the evidence is absent, the sign reverts to an ordinary association or chance. The chain records the search word, not every word in the copied extract; click its signs for the actual search and evidence. Player searches are marked + and their retrieved passages are copied as “You write:”. The next passage is prepared while the current one is displayed. No generative model or MiniLM is required.</p><p id="relationStats" class="meta">No passages copied yet.</p><ol id="sources"></ol></details>
 </main><script type="module">
 const $=id=>document.getElementById(id), el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
 const interval=10000, sites=[{name:'Wikipedia',host:'en.wikipedia.org',lic:'CC BY-SA 4.0 (unless otherwise noted)'},{name:'Wikibooks',host:'en.wikibooks.org',lic:'CC BY-SA 4.0 (unless otherwise noted)'}];
@@ -40,14 +40,15 @@ const reserve=[
 const stop=new Set('a an and are as at be been being but by can could did do does doing for from had has have having he her here him his how i if in into is it its itself may me might more most my no not of on one only or other our out over own same she should so some such than that the their them then there these they this those through to too under up upon us use used very was were what when where which while who will with would you your also first new many often known called including includes however between during about after before each both all much any make made also well page article chapter example references external links edit'.split(' '));
 const groups=['paper book writing letter ink pen manuscript text printing document copy literature reading','rose flower garden plant soil cultivation agriculture culture tree woodland forest ecology','memory mind brain thought knowledge learning education school reason philosophy wisdom observation perception','health medicine doctor patient care illness nursing hospital pain disease','money fortune wealth economy trade labour work industry manufacture business commerce','time history age century calendar clock space universe astronomy physics','water sea ocean river rain weather climate flood environment','music sound voice song rhythm language speech conversation','art picture painting image colour beauty aesthetic sculpture design','love affection friendship sympathy family marriage desire heart','truth fact science evidence belief religion faith doubt certainty','law state government politics society authority justice regulation power','animal species life evolution biology organism nature','hope joy delight pleasure happiness optimism freedom','fear anxiety sorrow grief loss despair anger sadness misery desperation','patience endurance attention discipline practice virtue habit'].map(x=>x.split(' '));
 const positive=new Set('hope joy delight pleasure happiness happy optimism love affection beauty wonderful good best freedom success peace kindness sympathy enjoy glad'.split(' ')),negative=new Set('fear anxiety sorrow grief loss despair anger sadness misery desperation painful pain death dead worst foolishness bad failure danger hatred suffering unhappy'.split(' '));
-const words=s=>(s.toLowerCase().match(/[\p{L}][\p{L}\-]{2,}/gu)||[]).filter(w=>!stop.has(w));
+const rawWords=s=>(s.toLowerCase().match(/[\p{L}][\p{L}\-]{2,}/gu)||[]).filter(w=>!stop.has(w));
+const words=s=>rawWords(s).flatMap(w=>w.includes('-')?[w,...w.split('-').filter(t=>t.length>=3&&!stop.has(t))]:[w]);
 const unique=a=>[...new Set(a)], pick=a=>a[Math.floor(Math.random()*a.length)], clip=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
-function keywords(s){let counts=new Map;for(let w of words(s))counts.set(w,(counts.get(w)||0)+1);return [...counts].sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length).map(x=>x[0]);}
+function keywords(s){let counts=new Map;for(let w of rawWords(s))counts.set(w,(counts.get(w)||0)+1);return [...counts].sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length).map(x=>x[0]);}
 function affect(s){let n=0;for(let w of words(s))n+=(positive.has(w)?1:negative.has(w)?-1:0);return Math.sign(n);}
 function similarity(a,b){let aa=new Set(words(a)),bb=new Set(words(b));let overlap=[...aa].filter(w=>bb.has(w)).length;let thematic=groups.filter(g=>g.some(w=>aa.has(w))&&g.some(w=>bb.has(w))).length;return overlap/(Math.sqrt(aa.size*bb.size)||1)+.13*thematic;}
 function related(term){const g=groups.filter(g=>g.includes(term));return unique(g.flat()).filter(x=>x!==term)}
 function cleanText(s){return String(s||'').replace(/\s+/g,' ').trim()}
-function suitable(s){return s.length>=55&&!/\b(disambiguation|may refer to|wikimedia category)\b/i.test(s)&&!/<[a-z/][^>]*>/i.test(s)}
+function suitable(s){return s.length>=55&&!/\b(disambiguation|may refer to|wikimedia category)\b/i.test(s)&&!/<[a-z/][^>]*>/i.test(s)&&!/^[\s:;,)=•|]/u.test(s)&&!/\b(required knowledge|learning objectives|table of contents|navigation menu|jump to navigation|jump to search|edit source)\s*:/i.test(s)&&!/^search\b.{0,60}\bsearch\b/i.test(s)}
 function excerpt(s){s=cleanText(s);let match=s.match(/^.{55,440}?[.!?](?=\s|$)/u);return match?match[0]:s.length<=440?s:s.slice(0,440).replace(/\s+\S*$/,'')+'…'}
 async function wikiRequest(site,params,signal){
  const url=new URL('https://'+site.host+'/w/api.php');
@@ -208,7 +209,7 @@ const disciplines={
 };
 const domainTokens=Object.entries(disciplines).map(([name,terms])=>[name,new Set(terms.split(' '))]);
 function singular(w){w=w.toLowerCase();if(w.length>5&&w.endsWith('ies'))return w.slice(0,-3)+'y';if(w.length>4&&w.endsWith('s')&&!/(ss|us|is)$/.test(w))return w.slice(0,-1);return w}
-function mentions(text,term){const tokens=words(term);if(tokens.length!==1)return false;const base=singular(tokens[0]);return words(text).some(w=>singular(w)===base)}
+function mentions(text,term){const tokens=rawWords(term);if(tokens.length!==1)return false;const base=singular(tokens[0]);return words(text).some(w=>singular(w)===base)}
 function domainOf(rec,anchor=''){
  const a=singular(anchor),tw=new Set(words(rec.title||'')),body=new Set(words(rec.text||''));
  const ranked=domainTokens.map(([name,terms])=>{const hits=unique([...tw,...body]).filter(w=>terms.has(w)&&singular(w)!==a);return {name,hits,score:hits.reduce((n,w)=>n+(tw.has(w)?2:1),0)}}).sort((x,y)=>y.score-x.score);
@@ -252,7 +253,7 @@ async function exploreDisambiguation(prior,signal,knownSeen){
   const supported=[];
   for(let x of candidates){
    if(titleKey(x.title)===titleKey(prior.title))continue;
-   const sentence=sentences(x.raw||x.text).find(t=>mentions(t,anchor));
+   const sentence=sentences(x.raw||x.text).find(t=>suitable(t)&&mentions(t,anchor));
    if(!sentence)continue;
    x={...x,text:sentence};
    const shift=domainShift(prior,x,anchor);
@@ -282,9 +283,11 @@ function addNode(word,kind,reason,symbol=signs[kind]||'→',target){const node={
 function nextPlan(){const base=last?.text||'',title=last?.title||'',ks=keywords(base),unused=ks.filter(x=>!chain.slice(-5).some(y=>y.word.toLowerCase()===x)),pool=unused.length?unused:ks;let r=Math.random(),kind,term,reason;
  // Attempt special transitions where the previous text actually offers a route.
  const migration=migrationPlans(last),opposition=oppositionPlans(last);
- const recent=entries.slice(-5);
- if(recent.length===5&&!recent.some(e=>e.kind==='Chance')){
-  return {term:pick(groups.flat().filter(w=>!chain.slice(-8).some(n=>n.word===w)))||'knowledge',kind:'Chance',reason:'Chance interruption after five copied passages without one.'};
+ // Eleven connected automatic copies before an unsolicited chance interruption.
+ // A player intervention resets this count, so the player's strand has room to develop.
+ const recent=entries.slice(-11);
+ if(recent.length===11&&recent.every(e=>!['Chance','Player','Start'].includes(e.kind))){
+  return {term:pick(groups.flat().filter(w=>!chain.slice(-8).some(n=>n.word===w)))||'knowledge',kind:'Chance',reason:'Deliberate chance interruption after eleven connected automatic copies.'};
  }
  // Give opposition a real opportunity whenever the preceding text offers evidence.
  if(opposition.length&&!entries.slice(-2).some(e=>e.kind==='Opposition'))return pick(opposition);
@@ -292,13 +295,12 @@ function nextPlan(){const base=last?.text||'',title=last?.title||'',ks=keywords(
  const probe=entries.length%2===1&&!$('offline').checked;
  if(migration.length&&!probe&&r<.7)return pick(migration);
  r=Math.random();
- if(r<.1&&!probe){kind='Chance';term=pick(groups.flat().filter(w=>!chain.slice(-8).some(n=>n.word===w)));reason='Random interruption, independent of the preceding fragment.'}
- else if(r<.35){kind='Object / entity';let objects=pool.filter(w=>groups.some(g=>g.includes(w)));term=pick(objects.length?objects:pool.slice(0,10));reason='Content word found in the preceding passage (heuristic, not a full noun parser).'}
+ if(r<.35){kind='Object / entity';let objects=pool.filter(w=>groups.some(g=>g.includes(w)));term=pick(objects.length?objects:pool.slice(0,10));reason='Content word found in the preceding passage (heuristic, not a full noun parser).'}
  else if(r<.55){kind='Subject';term=pick(keywords(title).filter(x=>!chain.slice(-5).some(y=>y.word===x)))||pool[0];reason='Topic word from the preceding source title, or its text.'}
- else if(r<.65){kind='Affect';let a=affect(base);term=pick(a>0?[...positive]:a<0?[...negative]:['curiosity','indifference','patience','uncertainty']);reason='Lexical affect estimate: '+(a>0?'positive':a<0?'negative':'neutral / unclassified')+'. Search for a word in this register.'}
+ else if(r<.65&&affect(base)!==0){kind='Affect';let a=affect(base);term=pick(a>0?[...positive]:[...negative]);reason='Lexical affect estimate: '+(a>0?'positive':'negative')+'. Search for a word in this register.'}
  else{kind='Semantic';let t=pick(pool.slice(0,7))||chain.at(-1)?.word;let rel=related(t);term=pick(rel)||t;reason=rel.length?'Thematic lexicon association from “'+t+'”.':'Content word “'+t+'”; rank candidates by lexical and thematic similarity.'}
  return {term:term||'knowledge',kind,reason,probe:probe&&kind!=='Chance'};}
-function specialEvidence(x,p){const ss=sentences(x.raw||x.text);
+function specialEvidence(x,p){const ss=sentences(x.raw||x.text).filter(suitable);
  if(p.kind==='Migration'){
   for(const sentence of ss){if(!has(sentence,p.term))continue;const dest=cueHits(x.title+' '+sentence,p.targetSense),from=cueHits(x.title+' '+sentence,p.from);if(dest.length>0&&dest.length>from.length){return {item:{...x,text:sentence},score:dest.length,method:'shared word / cross-domain cues',kind:'Migration',reason:p.reason+' Destination cues: '+dest.join(', ')+'.'};}}
  }
@@ -312,10 +314,17 @@ function selectCandidate(candidates,p){
  const special=['Migration','Opposition'].includes(p.kind);
  if(special){const supported=list.map(x=>specialEvidence(x,p)).filter(Boolean).sort((a,b)=>b.score-a.score);if(supported.length)return pick(supported.slice(0,3));}
  const context=p.term+' '+(p.kind==='Player'||p.kind==='Start'?'':(last?.text||''));
- list=list.map(x=>{if(!x.raw||p.kind==='Chance')return x;const ss=sentences(x.raw).filter(s=>s.length>=55&&s.length<=440);const q=unique(words(p.term));const scored=ss.map(s=>({s,n:q.filter(w=>has(s,w)).length})).sort((a,b)=>b.n-a.n);return scored[0]?.n?{...x,text:scored[0].s}:x});
+ list=list.map(x=>{if(!x.raw||p.kind==='Chance')return x;const ss=sentences(x.raw).filter(s=>s.length<=440&&suitable(s));const q=unique(words(p.term));const scored=ss.map(s=>({s,n:q.filter(w=>has(s,w)).length})).sort((a,b)=>b.n-a.n);return scored[0]?.n?{...x,text:scored[0].s}:x});
  let ranked=list.map(x=>{let score=similarity(context,x.title+' '+x.text)+.8*similarity(p.term,x.title+' '+x.text);if(p.kind==='Affect'){let sign=positive.has(p.term)?1:negative.has(p.term)?-1:0;score+=(affect(x.text)===sign ? .35 : 0)}return {x,score}}).sort((a,b)=>b.score-a.score);
  let pool=ranked.slice(0,Math.min(3,ranked.length));
- if(p.kind!=='Chance'){const positiveMatches=pool.filter(x=>x.score>0);if(positiveMatches.length)pool=positiveMatches;}
+ if(p.kind!=='Chance'){
+  // Prefer a real link to the chosen search term, not just overlap with old context.
+  const linked=ranked.filter(({x})=>similarity(p.term,x.title+' '+x.text)>0);
+  if(linked.length)pool=linked.slice(0,3);
+  if(p.kind==='Start'||p.kind==='Player'){
+   const exact=ranked.find(({x})=>titleKey(x.title)===titleKey(p.term));if(exact)pool=[exact];
+  }
+ }
  let choice=p.kind==='Chance'?pick(ranked):pick(pool);
  const unlinked=similarity(p.term,choice.x.title+' '+choice.x.text)<=0;
  let kind=p.kind, reason=p.reason;
