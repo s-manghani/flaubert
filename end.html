@@ -5,7 +5,7 @@
 
 #preamble{padding-top:20px}#preambleControls{margin-top:24px;padding-bottom:10px}.playercopy .passage{color:var(--accent)}#letter,#finalScene,#opening,#chain{overflow-wrap:anywhere}#finalScene{margin:22px 0 28px}#letter .register{font-style:italic}#copyroom{margin-top:20px}@media print{#preambleControls{display:none!important}#copyroom{break-before:auto}#letter{break-inside:auto}#finalScene{break-inside:avoid}}
 </style></head><body><main>
-<header><span class="eyebrow">Bouvard &amp; Pécuchet</span><span class="meta">Prototype · 0.13.3</span></header>
+<header><span class="eyebrow">Bouvard &amp; Pécuchet</span><span class="meta">Prototype · 0.13.5</span></header>
 <h1>The End (unfinished notes)</h1>
 <section class="setup" id="setup"><div class="controls"><label for="role">I am</label><select id="role"><option>Pécuchet</option><option>Bouvard</option></select><label for="gender">Your companion</label><select id="gender"><option value="male">Male (he/him)</option><option value="female">Female (she/her)</option><option value="nonbinary">Non-binary (they/them)</option></select><label for="seed">Begin with</label><input id="seed" value="paper" maxlength="70" size="12"><button id="start" class="primary">Read the unfinished notes</button></div><p class="meta" style="margin:9px 0 0">Live searches send your search words to Wikimedia, Europe PMC and Crossref. Please do not enter private information. If retrieval fails, the prototype uses a small, labelled reserve of public-domain literature.</p><div class="controls" style="margin-top:9px"><label><input type="checkbox" id="offline"> Offline reserve only</label></div></section>
 <section id="preamble" hidden aria-label="The unfinished notes"><div id="opening"></div><div class="controls" id="preambleControls"><button id="begin" class="primary">Begin copying</button><button id="changeRole">Change character</button></div></section>
@@ -15,7 +15,7 @@
 <p class="hint" id="hint">If you can no longer bear to keep copying, simply <strong>END</strong> it all.</p><div class="status meta" id="status" role="status">Ready.</div>
 </section>
 <section class="end" id="endpanel" hidden aria-label="Conclusion"><div id="closing"></div><div id="letter" style="border-left:1px solid var(--line);padding-left:20px;margin:15px 0"></div><div id="finalScene"></div><div class="controls"><button id="save" class="primary">Save manuscript (.docx)</button><button id="print">Print / PDF</button><button id="discard">Discard manuscript</button><button id="restart">Begin again</button></div></section>
-<details id="referenceDetails" hidden><summary>Source register &amp; prototype notes</summary><p>The preamble and conclusion are adaptations of Flaubert’s unfinished notes, with a newly written letter from Vaucorbeil. The web passages are excerpts, not generated prose. Your successful search words or complete phrases enter the chain; the retrieved passages you copy appear in the manuscript. Multi-word player entries are searched as a whole and require the complete phrase in the copied sentence (ignoring case and punctuation). If retrieval fails, your exact entry is written as an unsourced personal note in the manuscript, followed by the companion resuming from the last copied passage or seeking a fresh subject. These notes are not counted as web copies or represented as sourced associations in the chain. The chain records actual search terms and selection methods. Wikipedia and Wikibooks texts are generally licensed CC BY-SA 4.0; Wikisource routes retrieve public-domain historical works from live transcriptions. Consult each source for exceptions, editions and credits. Research abstracts are retrieved from Europe PMC and Crossref only when the record reports an eligible CC BY or CC0 licence; the precise licence and journal/DOI where available are recorded. Research findings may be provisional, outdated or disputed and are not advice. Offline quotations are labelled. Sentiment is a simple word-based estimate, not an interpretation of irony. Live sources are uncurated and may contain sensitive or inaccurate material; this prototype is not a moderated public release. No session storage is used. Search words are sent to public Wikimedia, Europe PMC and Crossref APIs; avoid entering private information.</p><p><strong>Technical note (v0.13).</strong> Five live sources remain. The expanded Wikisource catalogue includes 110 additional prose work routes across eleven categories; pages are checked for author and public-domain indicators and can supply multiple distinct sentences with a twelve-copy author cooling period. Poetry is not intentionally sought. Candidate ranking lightly favours underrepresented discourses and domains, using a recent window, not hard quotas. Editorial aspirations: 40% encyclopaedic, 15% instructional, 25% academic, 10% historical prose, 10% literary prose. The contrast map retains the expanded questions and earlier pairs, with clearly overlapping pairs excluded; ≠ requires a substantive statement of each named position and signifies a contrast, not proof of contradiction. The soft automatic target is 12% contrasts, roughly 22.5% migrations and 5% deliberate chance; evidence takes precedence. Disambiguation is a navigation map, not itself proof of sense change. Names and biographical entries are avoided in automatic retrieval where detected, not deleted from passages or references. Exact and very close duplicate sentences are rejected across sources; distinct definitions and substantive changes of claims remain eligible. Version 13 modestly prioritises literary prose and experiential vocabulary, keeps prepared parallels within their original question, removes clearly overlapping pairs and admits primary texts and licensed abstracts to evidenced contrasts. Player phrases now require a whole-phrase match. Unmatched player entries become personal notes; alternative-word retries remain for automatic copying only. The ten-second rhythm, nineteen-copy chance schedule, ending and provenance remain. No generated prose or persistent storage is used.</p><p id="relationStats" class="meta">No passages copied yet.</p><ol id="sources"></ol></details>
+<details id="referenceDetails" hidden><summary>Source register &amp; prototype notes</summary><p>The preamble and conclusion are adaptations of Flaubert’s unfinished notes, with a newly written letter from Vaucorbeil. The web passages are excerpts, not generated prose. Your successful search words or complete phrases enter the chain; the retrieved passages you copy appear in the manuscript. Multi-word player entries are searched as a whole and require the complete phrase in the copied sentence (ignoring case and punctuation). If retrieval fails, a brief narrative describes your scribbling and the companion resumes from the last copied passage or seeks a fresh subject. Unsuccessful entries are not reproduced in the manuscript or source register and do not enter the completed chain. The chain records actual search terms and selection methods. Wikipedia and Wikibooks texts are generally licensed CC BY-SA 4.0; Wikisource routes retrieve public-domain historical works from live transcriptions. Consult each source for exceptions, editions and credits. Research abstracts are retrieved from Europe PMC and Crossref only when the record reports an eligible CC BY or CC0 licence; the precise licence and journal/DOI where available are recorded. Research findings may be provisional, outdated or disputed and are not advice. Offline quotations are labelled. Sentiment is a simple word-based estimate, not an interpretation of irony. Live sources are uncurated and may contain sensitive or inaccurate material; this prototype is not a moderated public release. No session storage is used. Search words are sent to public Wikimedia, Europe PMC and Crossref APIs; avoid entering private information.</p><p><strong>Technical note (v0.13.5).</strong> Five live sources remain. The expanded Wikisource catalogue includes 110 additional prose work routes across eleven categories; pages are checked for author and public-domain indicators and can supply multiple distinct sentences with a twelve-copy author cooling period. Poetry is not intentionally sought. Candidate ranking lightly favours underrepresented discourses and domains, using a recent window, not hard quotas. Editorial aspirations: 40% encyclopaedic, 15% instructional, 25% academic, 10% historical prose, 10% literary prose. The contrast map retains the expanded questions and earlier pairs, with clearly overlapping pairs excluded; ≠ requires a substantive statement of each named position and signifies a contrast, not proof of contradiction. The soft automatic target is 12% contrasts, roughly 22.5% migrations and 5% deliberate chance; evidence takes precedence. Disambiguation is a navigation map, not itself proof of sense change. Names and biographical entries are avoided in automatic retrieval where detected, not deleted from passages or references. Exact and very close duplicate sentences are rejected across sources; distinct definitions and substantive changes of claims remain eligible. Version 13 modestly prioritises literary prose and experiential vocabulary, keeps prepared parallels within their original question, removes clearly overlapping pairs and admits primary texts and licensed abstracts to evidenced contrasts. Player phrases now require a whole-phrase match. Unmatched player entries produce a brief narrated transition, without reproducing the entry; alternative-word retries remain for automatic copying only. Version 13.5 adds a soft preference against repeated ordinary connecting words, checks a few known disciplinary ambiguities in intellectual contrasts, separates identifiable instructional headings and cleans dramatic speaker labels and stage directions. The ten-second rhythm, nineteen-copy chance schedule, ending and provenance remain. No generated prose or persistent storage is used.</p><p id="relationStats" class="meta">No passages copied yet.</p><ol id="sources"></ol></details>
 </main><script type="module">
 const $=id=>document.getElementById(id), el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
 const interval=10000, sites=[{name:'Wikipedia',host:'en.wikipedia.org',lic:'CC BY-SA 4.0 (unless otherwise noted)'},{name:'Wikibooks',host:'en.wikibooks.org',lic:'CC BY-SA 4.0 (unless otherwise noted)'}];
@@ -72,7 +72,27 @@ async function wikiRequest(site,params,signal){
 }
 const isDab=p=>!!p&&(/\(disambiguation\)$/i.test(p.title||'')||Object.prototype.hasOwnProperty.call(p.pageprops||{},'disambiguation'));
 const extractProps={prop:'extracts|info|pageprops',ppprop:'disambiguation',inprop:'url',exintro:'1',explaintext:'1',exchars:'1200',exlimit:'max',redirects:'1'};
-function pageRecords(site,q){return (q.pages||[]).filter(p=>!p.missing&&!isDab(p)).map(p=>({id:site.host+':'+p.pageid,title:p.title,text:excerpt(p.extract),raw:sourceClean(p.extract),url:'https://'+site.host+'/?curid='+encodeURIComponent(p.pageid),revision:p.lastrevid?('https://'+site.host+'/?oldid='+p.lastrevid):'',site:site.name,author:site.name+' contributors',license:site.lic,offline:false})).filter(p=>suitable(p.text)&&!/^List of |^Index of /i.test(p.title))}
+// Instructional pages can contain layout headings in plaintext extracts. Preserve paragraph
+// boundaries and discard book-navigation apparatus, not substantive practical instruction.
+function instructionalSentences(raw,title=''){
+ const headingKey=t=>cleanText(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const leaf=headingKey(title.split('/').at(-1)||'');
+ const lines=String(raw||'').split(/\r?\n/).filter(line=>{
+  const t=line.trim();if(!t)return true;
+  if(/^={2,}\s*.+?\s*={2,}$/.test(t)||/^\s*(?:Contents|Navigation|References|Further reading|See also|External links|Learning objectives|Introduction|Summary)\s*:?$/i.test(t))return false;
+  if(leaf&&headingKey(t)===leaf&&!/[.!?]$/.test(t))return false;
+  // A short title-case line between paragraphs is a heading, not a sentence.
+  return !(t.length<=100&&/^(?:[A-Z][\p{L}\p{N}-]*|(?:a|an|the|and|or|of|in|to|for|with|on|at|by))(?:(?:\s+)(?:[A-Z][\p{L}\p{N}-]*|(?:a|an|the|and|or|of|in|to|for|with|on|at|by))){1,10}$/u.test(t));
+ });
+ return lines.join('\n').split(/\n\s*\n/).flatMap(block=>splitSentences(block)).map(t=>{
+  // Known flattened heading patterns observed in the playtests; do not guess boundaries in prose.
+  return t.replace(/^Performing an Oil Change\s+(?=Changing\b)/i,'')
+   .replace(/^Finalizing the editing script of the documentary\s+(?=Once\b)/i,'').trim();
+ }).filter(t=>suitable(t)&&!/^\s*(?:in this (?:unit|lesson|module|tutorial|course|chapter|section|book)\b|(?:introduction|welcome) to\b.{0,120}\bwhat is\b)/i.test(t)
+  &&!/\b(?:one of the largest programming wikibooks|pages in this (?:book|wikibook)|(?:section|chapter) of the .{0,65}\bvolume is divided into chapters|(?:this|the) wikibook (?:contains|covers|is divided|is intended))\b/i.test(t)
+  &&!/^\s*(?:Puzzles\s*\|\s*Lateral puzzles|Introduction to Blended Learning in K-12)\b/i.test(t));
+}
+function pageRecords(site,q){return (q.pages||[]).filter(p=>!p.missing&&!isDab(p)).map(p=>{const raw=site.name==='Wikibooks'?instructionalSentences(p.extract,p.title).join('\n\n'):sourceClean(p.extract);return {id:site.host+':'+p.pageid,title:p.title,text:excerpt(raw),raw,url:'https://'+site.host+'/?curid='+encodeURIComponent(p.pageid),revision:p.lastrevid?('https://'+site.host+'/?oldid='+p.lastrevid):'',site:site.name,author:site.name+' contributors',license:site.lic,offline:false}}).filter(p=>suitable(p.text)&&!/^List of |^Index of /i.test(p.title))}
 async function querySite(site,term,signal){return pageRecords(site,await wikiRequest(site,{generator:'search',gsrsearch:term,gsrnamespace:'0',gsrlimit:'7',...extractProps},signal))}
 async function queryTitles(titles,signal){return pageRecords(sites[0],await wikiRequest(sites[0],{titles:titles.join('|'),...extractProps},signal))}
 
@@ -136,17 +156,22 @@ function archiveRoutes(p,prior,knownSeen){
   parallel:p.intellectual&&context.some(w=>a.tags.some(t=>singular(t)===singular(w)))}))
  .filter(x=>(x.match>0||x.experiential||x.parallel)&&!primaryRecent(x.a)).sort((a,b)=>(b.match*4+b.score)-(a.match*4+a.score)).map(x=>x.a);
 }
-function archiveSentences(html){
+function dialogueText(text){
+ return String(text||'').replace(/^\s*[\p{Lu}][\p{Lu}\p{M}'’-]*(?:\s+[\p{Lu}][\p{Lu}\p{M}'’-]*){0,3}\s*(?:[.:—–]\s*|(?=\[))/u,'')
+ .replace(/\[(?:aggrieved|angry|aside|aloud|laughing|smiling|weeping|sighing|quietly|softly|loudly|sadly|eagerly|sternly|impatiently|surprised|astonished|indignantly|with\b|looking\b|turning\b|rising\b|sitting\b|entering\b|exit\b|exeunt\b|pause\b)[^\]\n]{0,100}\]/gi,' ')
+ .replace(/^\s*[\p{Lu}][\p{Lu}\p{M}'’-]{1,}(?:\s+[\p{Lu}][\p{Lu}\p{M}'’-]*){0,3}\s+(?=[\p{Lu}][\p{Ll}])/u,'').trim();
+}
+function archiveSentences(html,dialogue=false){
  // An inert template never enters the displayed document. Only its text is read.
  const t=document.createElement('template');t.innerHTML=html;
  const root=t.content.querySelector('.prp-pages-output')||t.content.querySelector('.mw-parser-output')||t.content;
  root.querySelectorAll('script,style,link,iframe,object,embed,svg,math,table,figure,nav,footer,sup,.poem,.verse,.poetry,.reference,.references,.reflist,.mw-editsection,.pagenum,.ws-pagenum,.page-number,.ws-header,.ws-footer,.headerContainer,.noprint,.navbox,.toc,.mw-jump-link,.license,.licensetpl,.footnote,.ws-noexport,.stage-direction,.stagedirection,.ws-stage-direction,[role="navigation"]').forEach(n=>n.remove());
  // Keep paragraph boundaries so headings or adjacent passages cannot be joined into a new sentence.
- return [...root.querySelectorAll('p')].flatMap(n=>splitSentences((n.textContent||'').replace(/[\u00ad\u200b\ufeff]/g,''))).filter(x=>suitable(x)&&x.length<=440);
+ return [...root.querySelectorAll('p')].flatMap(n=>splitSentences((dialogue?dialogueText(n.textContent):n.textContent||'').replace(/[\u00ad\u200b\ufeff]/g,''))).filter(x=>suitable(x)&&x.length<=440);
 }
-function selectArchiveSentence(ss,p,prior){
+function selectArchiveSentence(ss,p,prior,title=''){
  const qs=unique(words(p.term)).filter(w=>!weak.has(w)&&!broad.has(w));
- if(p.intellectual){const matches=ss.filter(t=>freshText(t)&&positionEvidence(t,p.opposite,p.old)).sort((a,b)=>sentenceQuality(b)-sentenceQuality(a));return matches.length?{text:matches[0],match:[positionTerm(p.opposite)],score:3+sentenceQuality(matches[0])}:null;}
+ if(p.intellectual){const matches=ss.filter(t=>freshText(t)&&positionEvidence(t,p.opposite,p.old,p.anchor,title)).sort((a,b)=>sentenceQuality(b)-sentenceQuality(a));return matches.length?{text:matches[0],match:[positionTerm(p.opposite)],score:3+sentenceQuality(matches[0])}:null;}
  if(!qs.length)return null;
  return ss.filter(freshText).map(text=>{const match=qs.filter(w=>mentions(text,w));return {text,match,score:match.length*2+sentenceQuality(text)+.6*similarity(prior?.text||'',text)};})
  .filter(v=>v.match.length===qs.length&&v.match.length>0).sort((a,b)=>b.score-a.score)[0]||null;
@@ -167,18 +192,18 @@ async function queryArchive(route,p,prior,signal){
    if(!credit||!(pd||parsed.title.startsWith(route.title+'/')&&primaryCache.has(route.title+'#author')))return null;
    primaryCache.set(route.title+'#author',true);
   }
-  const ss=archiveSentences(parsed.text);return {parsed,ss};
+  const ss=archiveSentences(parsed.text,/\b(?:Drama|prose dialogue)\b/i.test(route.discourse));return {parsed,ss};
  }
  let pool=primaryCache.get(route.title);
  if(!pool){pool=[];const direct=await parseTitle(route.title);if(direct)pool.push(direct);if(direct?.ss.length>=12)primaryCache.set(route.title,pool);}
- let best=pool.map(v=>({v,selected:selectArchiveSentence(v.ss,p,prior)})).filter(v=>v.selected).sort((a,b)=>b.selected.score-a.selected.score)[0];
+ let best=pool.map(v=>({v,selected:selectArchiveSentence(v.ss,p,prior,v.parsed.title||route.title)})).filter(v=>v.selected).sort((a,b)=>b.selected.score-a.selected.score)[0];
  if(!best&&route.expanded&&!signal.aborted){
   // Only browse child pages of the named work, not unrelated full-text search hits.
   const u=new URL('https://'+archiveHost+'/w/api.php');u.search=new URLSearchParams({action:'query',list:'allpages',apprefix:route.title+'/',apnamespace:'0',aplimit:'30',format:'json',formatversion:'2',origin:'*'});
   const res=await fetch(u,{signal,credentials:'omit'});if(res.ok){const pages=(await res.json()).query?.allpages||[];const candidates=pages.map(x=>x.title).filter(t=>!pool.some(v=>v.parsed.title===t)&&!/\/(?:index|contents|preface|cover|illustrations|appendix|notes)$/i.test(t));
    const batch=Array.from({length:Math.min(2,candidates.length)},()=>candidates.splice(Math.floor(Math.random()*candidates.length),1)[0]);
    const retrieved=await Promise.allSettled(batch.map(parseTitle));pool.push(...retrieved.filter(x=>x.status==='fulfilled'&&x.value).map(x=>x.value));
-   if(pool.length)primaryCache.set(route.title,pool.slice(-8));best=pool.map(v=>({v,selected:selectArchiveSentence(v.ss,p,prior)})).filter(v=>v.selected).sort((a,b)=>b.selected.score-a.selected.score)[0];}
+   if(pool.length)primaryCache.set(route.title,pool.slice(-8));best=pool.map(v=>({v,selected:selectArchiveSentence(v.ss,p,prior,v.parsed.title||route.title)})).filter(v=>v.selected).sort((a,b)=>b.selected.score-a.selected.score)[0];}
  }
  if(!best)return null;const {parsed}=best.v,selected=best.selected;
  const item={id:'ws:'+parsed.pageid+':'+sentenceKey(selected.text),title:parsed.title||route.title,text:selected.text,raw:selected.text,url:'https://'+archiveHost+'/?curid='+encodeURIComponent(parsed.pageid),revision:'https://'+archiveHost+'/?oldid='+encodeURIComponent(parsed.revid),site:'Wikisource',author:route.author,date:route.date,discourse:route.discourse,license:'Public-domain historical work; check edition and local rights. Wikisource transcription CC BY-SA 4.0 where applicable',offline:false};
@@ -232,7 +257,7 @@ function researchRecord(r,provider,p,prior){
   id=doi?'doi:'+doi.toLowerCase():'epmc:'+r.source+':'+r.id;url=doi?doiUrl(doi):'https://europepmc.org/article/'+encodeURIComponent(r.source)+'/'+encodeURIComponent(r.id);
  }
  if(!lic||!title||!author||!date||!journal||!abstract)return null;
- const selected=selectArchiveSentence(abstractSentences(abstract),p,prior);if(!selected)return null;
+ const selected=selectArchiveSentence(abstractSentences(abstract),p,prior,title);if(!selected)return null;
  const item={id,title:cleanText(title),text:selected.text,raw:selected.text,url,revision:'',site:provider,author:cleanText(author),date,discourse:'Academic research / abstract',journal:cleanText(journal),doi,license:lic.label,licenseURL:lic.url,offline:false};
  return {item,kind:p.kind,reason:p.reason+' Discourse shift to an academic research abstract. Matched in the copied sentence: '+selected.match.join(', ')+'.',method:provider+' licensed abstract / discourse shift',score:selected.score};
 }
@@ -382,7 +407,18 @@ for(const [question,...positions] of contrastGroups)for(let i=0;i<positions.leng
 for(let i=intellectualPairs.length-1;i>=0;i--)if(!validContrast(...intellectualPairs[i]))intellectualPairs.splice(i,1);
 function operationRate(kind){const auto=entries.filter(e=>!['Start','Player'].includes(e.kind)).slice(-50);return auto.filter(e=>e.kind===kind).length/(auto.length||1);}
 function phraseIn(text,phrase){const norm=x=>' '+String(x).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' ';return norm(text).includes(norm(phrase));}
-function positionEvidence(text,term,other){
+function contrastSenseOK(text,term,question='',title=''){
+ const t=String(term).toLowerCase(),q=String(question).toLowerCase(),context=title+' '+text;
+ if(t==='darwinism'&&/\bquantum[- ]darwinism\b/i.test(context))return false;
+ if(t==='intuitionism'&&q==='philosophy of mathematics'&&/\b(?:moral|ethical)\s+intuitionism\b|\bmetaethic\w*\b/i.test(context))return false;
+ if(t==='intuitionism'&&q==='philosophy of mathematics'&&/\b(?:moral|ethical)\b/i.test(text)&&!/\b(?:mathematics|mathematical|logic|proof|constructive)\b/i.test(text))return false;
+ if(t==='formalism (mathematics)'&&/\b(?:russian formalism|literary formalism|formalism in (?:art|literature)|literary criticism)\b/i.test(context))return false;
+ if(t==='formalism (literature)'&&/\b(?:mathematical formalism|formalism in mathematics)\b/i.test(context))return false;
+ if(/^(?:scientific|platonic|immanent|direct|moral) realism$/.test(t)&&/\b(?:literary realism|artistic realism|realism in art)\b/i.test(context)&&!phraseIn(text,t))return false;
+ return true;
+}
+function positionEvidence(text,term,other,question='',title=''){
+ if(!contrastSenseOK(text,term,question,title))return false;
  if(!suitable(text)||!phraseIn(text,positionTerm(term))||(other&&phraseIn(text,positionTerm(other))))return false;
  if(/\b(?:song|album|film|video game|novel|band|record label|book by|book written|first book|lecture notes|response to|overview of|branch of|subfield of|collection of)\b/i.test(text))return false;
  // Require a thesis or criterion, not a bibliographic mention or a taxonomy.
@@ -515,7 +551,7 @@ async function exploreDisambiguation(prior,signal,knownSeen){
  return null;
 }
 function oppositionPlans(rec){if(!rec)return [];let out=[];for(const sentence of sentences(rec.text)){
- for(const [question,a,b] of intellectualPairs){if(rec.parallelQuestion&&question!==rec.parallelQuestion)continue;for(const [old,opposite] of [[a,b],[b,a]]){if(rec.parallelPosition&&old!==rec.parallelPosition)continue;if(positionEvidence(sentence,old,opposite)&&!entries.slice(-12).some(e=>e.kind==='Opposition'&&e.relation?.includes('Intellectual contrast on '+question+':')))out.push({term:positionTerm(opposite),query:opposite,kind:'Opposition',intellectual:true,anchor:question,old,opposite,priorSentence:sentence,reason:'Intellectual contrast on '+question+': “'+old+'” versus “'+opposite+'”.'});}}
+ for(const [question,a,b] of intellectualPairs){if(rec.parallelQuestion&&question!==rec.parallelQuestion)continue;for(const [old,opposite] of [[a,b],[b,a]]){if(rec.parallelPosition&&old!==rec.parallelPosition)continue;if(positionEvidence(sentence,old,opposite,question,rec.title)&&!entries.slice(-12).some(e=>e.kind==='Opposition'&&e.relation?.includes('Intellectual contrast on '+question+':')))out.push({term:positionTerm(opposite),query:opposite,kind:'Opposition',intellectual:true,anchor:question,old,opposite,priorSentence:sentence,reason:'Intellectual contrast on '+question+': “'+old+'” versus “'+opposite+'”.'});}}
  }return out.sort((a,b)=>positionTerm(b.old).length-positionTerm(a.old).length);}
 
 const signs={Migration:'×',Opposition:'≠',Chance:'↝',Player:'+',Start:'',Subject:'→','Object / entity':'→',Affect:'→',Semantic:'→'};
@@ -534,6 +570,19 @@ function contrastBridge(rec){
  }
  return possible.length?pick(possible):null;
 }
+function ordinaryFreshness(term){
+ const key=singular(String(term||''));return chain.slice(-3).filter(n=>n.kind!=='Migration'&&n.kind!=='Opposition'&&singular(n.word)===key).length;
+}
+function preferOrdinaryWord(list){
+ if(!list.length)return undefined;
+ const fresh=list.filter(w=>ordinaryFreshness(w)===0);
+ // A soft preference: repeated words remain possible, especially when no alternative exists.
+ return pick(fresh.length&&Math.random()<.8?fresh:list);
+}
+function continuationWord(list){
+ if(!list.length)return undefined;
+ const first=list[0];return ordinaryFreshness(first)>=2?(list.find(w=>ordinaryFreshness(w)===0)||first):first;
+}
 function nextPlan(){const base=last?.text||'',title=last?.title||'',ks=strongWords(last,base),unused=ks.filter(x=>!chain.slice(-5).some(y=>y.word.toLowerCase()===x)),pool=unused.length?unused:ks;let r=Math.random(),kind,term,reason;
  // Attempt special transitions where the previous text actually offers a route.
  const migration=migrationPlans(last),opposition=oppositionPlans(last);
@@ -543,7 +592,7 @@ function nextPlan(){const base=last?.text||'',title=last?.title||'',ks=strongWor
  if(recent.length===19&&recent.every(e=>!['Chance','Player','Start'].includes(e.kind))){
   return {term:pick(groups.flat().filter(w=>!chain.slice(-8).some(n=>n.word===w)))||'knowledge',kind:'Chance',reason:'Deliberate chance interruption after nineteen connected automatic copies.'};
  }
- if(playerContinuation()){const t=anchorWords(last)[0]||strongWords(last,base)[0];if(t)return {term:t,kind:'Subject',protected:true,reason:'Continuation of your enquiry: a content word from the passage just copied.'};}
+ if(playerContinuation()){const t=continuationWord(anchorWords(last))||continuationWord(strongWords(last,base));if(t)return {term:t,kind:'Subject',protected:true,reason:'Continuation of your enquiry: a content word from the passage just copied.'};}
  // Give opposition a real opportunity whenever the preceding text offers evidence.
  if(opposition.length&&!entries.slice(-2).some(e=>e.kind==='Opposition')&&(operationRate('Opposition')<.12||Math.random()<.25))return pick(opposition.slice(0,5));
  const bridge=contrastBridge(last);if(bridge&&Math.random()<.75)return bridge;
@@ -551,17 +600,17 @@ function nextPlan(){const base=last?.text||'',title=last?.title||'',ks=strongWor
  const probe=!$('offline').checked&&(operationRate('Migration')<.225||entries.length%2===1);
  if(migration.length&&r<(operationRate('Migration')<.225?.85:.45))return pick(migration);
  r=Math.random();
- if(r<.35){kind='Object / entity';let objects=pool.filter(w=>groups.some(g=>g.includes(w)));term=pick(objects.length?objects:pool.slice(0,10));reason='Content word found in the preceding passage (heuristic, not a full noun parser).'}
- else if(r<.55){kind='Subject';term=pick(strongWords(last,title).filter(x=>!chain.slice(-5).some(y=>y.word===x)))||pool[0];reason='Topic word from the preceding source title, or its text.'}
+ if(r<.35){kind='Object / entity';let objects=pool.filter(w=>groups.some(g=>g.includes(w)));term=preferOrdinaryWord(objects.length?objects:pool.slice(0,10));reason='Content word found in the preceding passage (heuristic, not a full noun parser).'}
+ else if(r<.55){kind='Subject';term=preferOrdinaryWord(strongWords(last,title).filter(x=>!chain.slice(-5).some(y=>y.word===x)))||pool[0];reason='Topic word from the preceding source title, or its text.'}
  else if(r<.65&&affect(base)!==0){kind='Affect';let a=affect(base);term=pick(a>0?[...positive]:[...negative]);reason='Lexical affect estimate: '+(a>0?'positive':'negative')+'. Search for a word in this register.'}
- else{kind='Semantic';let t=pick(pool.slice(0,7))||strongWords(last,title)[0];let rel=related(t);term=pick(rel.filter(w=>!weak.has(w)&&!broad.has(w)))||t;reason=rel.length?'Thematic lexicon association from “'+t+'”.':'Content word “'+t+'”; rank candidates by lexical and thematic similarity.'}
+ else{kind='Semantic';let t=preferOrdinaryWord(pool.slice(0,7))||strongWords(last,title)[0];let rel=related(t);term=preferOrdinaryWord(rel.filter(w=>!weak.has(w)&&!broad.has(w)))||t;reason=rel.length?'Thematic lexicon association from “'+t+'”.':'Content word “'+t+'”; rank candidates by lexical and thematic similarity.'}
  return {term:term||'knowledge',kind,reason,probe:probe&&kind!=='Chance'};}
 function specialEvidence(x,p){const ss=sentences(x.raw||x.text).filter(freshText);
  if(p.kind==='Migration'){
   for(const sentence of ss){if(!mentions(sentence,p.term)||seenSentence(sentence))continue;const dest=cueHits(x.title+' '+sentence,p.targetSense),from=cueHits(x.title+' '+sentence,p.from);if(dest.length>0&&dest.length>from.length&&!nominalPage(x)&&!personPage(x)&&!namedToken(x,p.term)){return {item:{...x,text:sentence},score:dest.length,method:'shared word / cross-domain cues',kind:'Migration',reason:p.reason+' Destination cues: '+dest.join(', ')+'.'};}}
  }
  if(p.kind==='Opposition'){
-  if(p.intellectual){const matches=ss.filter(sentence=>positionEvidence(sentence,p.opposite,p.old)).sort((a,b)=>sentenceQuality(b)-sentenceQuality(a));if(matches.length)return {item:{...x,text:matches[0]},score:3+sentenceQuality(matches[0]),method:'named intellectual positions',kind:'Opposition',reason:p.reason+' Both copied sentences provide evidence of distinct positions on the named question; a possible contrast, not a verified contradiction.'};return null;}
+  if(p.intellectual){const matches=ss.filter(sentence=>positionEvidence(sentence,p.opposite,p.old,p.anchor,x.title)).sort((a,b)=>sentenceQuality(b)-sentenceQuality(a));if(matches.length)return {item:{...x,text:matches[0]},score:3+sentenceQuality(matches[0]),method:'named intellectual positions',kind:'Opposition',reason:p.reason+' Both copied sentences provide evidence of distinct positions on the named question; a possible contrast, not a verified contradiction.'};return null;}
   return null; // General antonym matching is suspended; named positions only.
  }
  return null;
@@ -573,7 +622,7 @@ function linkedPassage(x,p){if(isPlayerPhrase(p))return wholePlayerMatch(x.text,
 function selectCandidate(candidates,p){
  const wholePhrase=isPlayerPhrase(p);
  let list=candidates.filter(x=>!seen.has(x.id)&&(wholePhrase||!seenSentence(x.text))&&(!personPage(x)||['Player','Start'].includes(p.kind)));if(!list.length)return null;
- if(p.bridge){const supported=list.flatMap(x=>sentences(x.raw||x.text).filter(t=>freshText(t)&&mentions(t,p.term)&&positionEvidence(t,p.bridgePosition,'')).map(t=>({item:{...x,text:t},method:'question-based parallel preparation',kind:'Subject',reason:p.reason,score:sentenceQuality(t)+balanceScore(x)}))).sort((a,b)=>b.score-a.score);return supported[0]||null;}
+ if(p.bridge){const supported=list.flatMap(x=>sentences(x.raw||x.text).filter(t=>freshText(t)&&mentions(t,p.term)&&positionEvidence(t,p.bridgePosition,'',p.bridgeQuestion,x.title)).map(t=>({item:{...x,text:t},method:'question-based parallel preparation',kind:'Subject',reason:p.reason,score:sentenceQuality(t)+balanceScore(x)}))).sort((a,b)=>b.score-a.score);return supported[0]||null;}
  const special=['Migration','Opposition'].includes(p.kind);
  if(special){const supported=list.map(x=>specialEvidence(x,p)).filter(Boolean).sort((a,b)=>b.score-a.score);if(supported.length)return pick(supported.slice(0,3));return null;}
  const context=p.term+' '+(p.kind==='Player'||p.kind==='Start'?'':(last?.text||''));
@@ -659,7 +708,7 @@ function beginPrepare(p){
    }
   }
  }catch(e){/* A failed provider must not terminate the session. */}
- if(live()){if(result&&isPlayerPhrase(p)&&!wholePlayerMatch(result.item.text,p.term))result=null;pending={result,ready:true};if(p.kind==='Player'&&result&&!document.hidden){finishCopy(result,p);return;}if(!p.recovery){if(!result&&p.kind==='Player')showPlayerPause(p);else $('status').textContent=result?(result.item.offline?'A reserve passage is ready.':'A passage has been found.'):'The copyists pause…';}}
+ if(live()){if(result&&isPlayerPhrase(p)&&!wholePlayerMatch(result.item.text,p.term))result=null;pending={result,ready:true};if(!document.hidden){if(p.kind==='Player'){if(result)finishCopy(result,p);else resumeAfterFailure(p);return;}if(p.playerRecovery&&result){finishCopy(result,p);return;}}if(!p.recovery)$('status').textContent=result?(result.item.offline?'A reserve passage is ready.':'A passage has been found.'):'The copyists pause…';}
  })();
 }
 function positionNote(ref,note){let r=ref.getBoundingClientRect(),w=Math.min(330,innerWidth-24);note.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';note.style.top=Math.min(r.bottom+7,Math.max(12,innerHeight-note.offsetHeight-12))+'px'}
@@ -667,31 +716,17 @@ function reference(rec,num){let ref=el('sup','ref'),b=el('button','',String(num)
 function renderCopy(result,p){if(seenSentence(result.item.text))return;const kind=result.kind||p.kind,reason=result.reason||p.reason;if(!p.node){p.node=addNode(kind==='Migration'?p.term+' ('+p.target+')':p.term,kind,reason,signs[kind],kind==='Migration'?p.target:undefined)}let rec={...result.item,discourse:discourseOf(result.item),parallelQuestion:p.bridge?p.bridgeQuestion:undefined,parallelPosition:p.bridge?p.bridgePosition:undefined,when:new Date().toISOString(),query:p.query||p.term,kind,method:result.method,relation:reason};entries.push(rec);seen.add(rec.id);$('relationStats').textContent='Copied passages: '+entries.length+' · Sources: '+['Wikipedia','Wikibooks','Wikisource',...researchSites,'Project Gutenberg · reserve'].map(site=>site+' '+entries.filter(e=>e.site===site).length).join(' / ')+' · '+['Migration','Opposition','Chance','Player'].map(k=>signs[k]+' '+entries.filter(e=>e.kind===k).length).join(' · ');let num=entries.length;const own=p.kind==='Player';manuscriptEvents.push({type:'copy',record:rec,number:num});let box=el('article',own?'copy playercopy':'copy');box.append(el('div','speaker',own?'You write:':partner+' copies out:'),el('p','passage'));box.lastChild.append(document.createTextNode(rec.text+' '),reference(rec,num));if(rec.offline)box.append(el('div','meta','Reserve · '+(result.unlinked?'chance (no lexical link to search word found)':'public-domain literature')));$('intro')?.remove();$('manuscript').append(box);$('manuscript').scrollTop=$('manuscript').scrollHeight;let li=el('li'),a=el('a','',rec.title+' — '+rec.site);a.href=rec.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a,document.createTextNode(' · '+rec.author+(rec.date?' · '+rec.date:'')+' · '+rec.discourse+journalInfo(rec)+' · '+rec.license+' · '+(licenceLink(rec)?licenceLink(rec)+' · ':'')+rec.when.slice(0,10)+' · '+kind+' / '+result.method+' · Search: '+rec.query+' · '+rec.relation));$('sources').append(li);last=rec;let n=p.node;if(n){n.completed=true;n.reason+=' Search: “'+rec.query+'”. Selected “'+rec.title+'” via '+result.method+(rec.offline?' (reserve'+(result.unlinked?'; unrelated chance':'')+')':result.unlinked?' (no lexical/thematic link found)':'')+'.';refreshNode(n);$('why').textContent=n.kind+' — '+n.reason;} }
 function removePendingNode(p){if(p?.node&&!p.node.completed){const n=p.node;n.button.remove();n.edge?.remove();chain=chain.filter(v=>v!==n);p.node=null;}}
 function finishCopy(result,p){controller?.abort();epoch++;renderCopy(result,result.plan||p);deadline=Date.now()+interval;beginPrepare(nextPlan())}
-// Narrate a hesitation once in the manuscript, then complete it in place if needed.
-function showPlayerPause(p,resuming=false){
- const message='You think for a while…'+(resuming?' '+partner+' resumes copying.':'');
- if(!p.pause){
-  const paragraph=el('p','narrative-pause',message),event={type:'narrative',text:message};
-  p.pause={paragraph,event};manuscriptEvents.push(event);
-  $('intro')?.remove();$('manuscript').append(paragraph);
- }else if(resuming){
-  p.pause.paragraph.textContent=message;p.pause.event.text=message;
- }
- $('status').textContent='';
- $('manuscript').scrollTop=$('manuscript').scrollHeight;
-}
-function writeUnmatchedNote(p){
+// A failed enquiry becomes two brief narrative beats, not a copied entry.
+function narrateUnmatched(p){
  if(p.noteWritten)return;
  p.noteWritten=true;
- showPlayerPause(p);
- const caption='You scribble more words down upon the page…';
- const box=el('article','copy playercopy');box.append(el('div','speaker',caption),el('p','passage',p.term));
- manuscriptEvents.push({type:'player-note',label:caption,text:p.term});
- const resume=partner+' resumes copying.';
- const paragraph=el('p','narrative-pause',resume);
- manuscriptEvents.push({type:'narrative',text:resume});
- $('manuscript').append(box,paragraph);
- $('why').textContent='Your words remain in the manuscript. No sourced association was found for the entry.';
+ $('intro')?.remove();
+ for(const message of ['You scribble more words down upon the page…',partner+' resumes copying.']){
+  manuscriptEvents.push({type:'narrative',text:message});
+  $('manuscript').append(el('p','narrative-pause',message));
+ }
+ $('why').textContent='No sourced association was found. '+partner+' resumes copying.';
+ $('status').textContent='';
  $('manuscript').scrollTop=$('manuscript').scrollHeight;
 }
 // A failed search is a pause in play, not an instruction to retry the same query forever.
@@ -700,7 +735,7 @@ function resumeAfterFailure(p){
  let next;
  if(last&&!p.recovery){
   // Resume from the last actual passage, not an unsuccessful player phrase.
-  next=contentPlans(last,p,2)[0]||nextPlan();
+  next=contentPlans(last,p.kind==='Player'?{...p,term:'the player enquiry'}:p,2)[0]||nextPlan();
   if(next.term===p.term)next=null;
  }
  if(!next){
@@ -708,8 +743,8 @@ function resumeAfterFailure(p){
   const term=pick(topics)||'knowledge';
   next={term,kind:last?'Chance':'Start',reason:'Retrieval recovery: seek a fresh subject after an unsuccessful search.'};
  }
- next={...next,recovery:true,reason:(p.kind==='Player'?'After an unsuccessful player enquiry, '+partner+' resumes copying. ':'After an unsuccessful retrieval, the copyists resume with another subject. ')+next.reason};
- if(p.kind==='Player')writeUnmatchedNote(p);else $('status').textContent=partner+' looks for another passage…';
+ next={...next,recovery:true,playerRecovery:p.kind==='Player'||!!p.playerRecovery,reason:(p.kind==='Player'?'After an unsuccessful player enquiry, '+partner+' resumes copying. ':'After an unsuccessful retrieval, the copyists resume with another subject. ')+next.reason};
+ if(p.kind==='Player')narrateUnmatched(p);else $('status').textContent=partner+' looks for another passage…';
  deadline=Date.now()+interval;beginPrepare(next);
 }
 async function tick(){
@@ -717,7 +752,7 @@ async function tick(){
  const p=plan,r=pending?.result;
  if(!pending?.ready){
   if(Date.now()-prepareStarted>=interval+2000){resumeAfterFailure(p);return;}
-  if(p.kind==='Player')showPlayerPause(p);else $('status').textContent='The copyists are waiting for a passage…';return;
+  if(p.kind!=='Player')$('status').textContent='The copyists are waiting for a passage…';return;
  }
  if(r){finishCopy(r,p)}else resumeAfterFailure(p);
 }
@@ -759,17 +794,16 @@ function zip(files){const table=Array.from({length:256},(_,i)=>{for(let k=0;k<8;
 function run(s,sup=false,italic=false){return '<w:r><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/><w:sz w:val="24"/>'+(sup?'<w:vertAlign w:val="superscript"/>':'')+(italic?'<w:i/>':'')+'</w:rPr><w:t xml:space="preserve">'+esc(s)+'</w:t></w:r>'}
 function para(s,center=false){return '<w:p><w:pPr><w:spacing w:after="160"/>'+(center?'<w:jc w:val="center"/>':'')+'</w:pPr>'+s+'</w:p>'}
 function docx(){
- let body=para(run('BOUVARD & PÉCUCHET'),true)+para(run('The End (unfinished notes)',false,true),true)+para(run('A game continuation after Gustave Flaubert'),true)+para(run('You: '+role+' · Companion: '+partner+' · '+started.toLocaleDateString('en-GB')+' · Prototype 0.13.3'));
+ let body=para(run('BOUVARD & PÉCUCHET'),true)+para(run('The End (unfinished notes)',false,true),true)+para(run('A game continuation after Gustave Flaubert'),true)+para(run('You: '+role+' · Companion: '+partner+' · '+started.toLocaleDateString('en-GB')+' · Prototype 0.13.5'));
  openingText().forEach(t=>body+=para(run(t)));
  manuscriptEvents.forEach(e=>{
   if(e.type==='narrative'){body+=para(run(e.text,false,true));return;}
-  if(e.type==='player-note'){body+=para(run(e.label,false,true))+para(run(e.text));return;}
   body+=para(run(e.record.kind==='Player'?'You write:':partner+' copies out:',false,true))+para(run(e.record.text+' ')+run(e.number,true));
  });
  body+=para(run('The chain',false,true))+para(run(chainText(true)))+para(run('→ association; × migration; ≠ opposition (possible contrast); ↝ chance; + player.'));
  body+=para(run('Vaucorbeil’s letter',false,true));
  closingText.forEach(t=>body+=para(run(t)));endingText.forEach(t=>body+=para(run(t)));finalText.forEach(t=>body+=para(run(t)));
- body+=para(run('Sources and notes',false,true))+para(run('The preamble and conclusion adapt Flaubert’s unfinished notes. Vaucorbeil’s letter is newly authored for this game. Unnumbered personal notes are the player’s own entries, not sourced quotations.'));
+ body+=para(run('Sources and notes',false,true))+para(run('The preamble and conclusion adapt Flaubert’s unfinished notes. Vaucorbeil’s letter is newly authored for this game.'));
  entries.forEach((r,i)=>body+=para(run((i+1)+'. '+r.title+' — '+r.author+'. '+r.site+'. '+(r.date?r.date+'. ':'')+r.discourse+journalInfo(r)+'. '+r.license+(licenceLink(r)?' '+licenceLink(r):'')+'. Excerpt. Retrieved '+r.when.slice(0,10)+'. '+r.url+(r.revision?' | Revision: '+r.revision:'')+' | Search: '+r.query+'; '+r.kind+'; '+r.method+'; '+r.relation)));
  const xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';return zip({'[Content_Types].xml':xml+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>','_rels/.rels':xml+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>','word/document.xml':xml+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>'})}
 $('save').onclick=()=>{let u=URL.createObjectURL(docx()),a=el('a');a.href=u;a.download='Their-Copy-'+new Date().toISOString().slice(0,10)+'.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)};
